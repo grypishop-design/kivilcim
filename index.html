@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Kıvılcım</title>
+<meta name="description" content="Şarkı fikirlerini yakalamak ve büyütmek için küçük bir uygulama.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#47102f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Kıvılcım">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#47102f;--deep:#340a22;--ink:#ffeef2;--soft:#eab4c6;--lemon:#ffe45c;--dark:#340a22;
+--gozlem:#a9dcf2;--karakter:#ff9d7d;--ses:#ffe45c;--duygu:#e3b8f5;--soz:#ff9fc0;--not:#ffd2a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;min-height:100%;margin:auto;padding:16px 20px 24px;display:flex;flex-direction:column}
+h1,h2,.p{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:36px}h1:focus{outline:0}
+p{margin:0}
+button,.file{font:600 17px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:48px;padding:0 16px;border-radius:24px;cursor:pointer;touch-action:manipulation}
+.file{display:inline-flex;align-items:center;position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%;font-size:16px}
+:focus-visible,.file:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.main{background:var(--lemon);color:var(--dark);min-height:64px;border-radius:32px;font-size:21px;width:100%}
+.main:active{transform:scale(.98)}
+.q{color:var(--soft)}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin:0 -12px 8px}
+.back{display:inline-flex;align-items:center;gap:4px;background:var(--deep);min-height:44px;padding:0 18px 0 10px;margin-left:12px}.back svg{width:24px}.top>.q:last-child{margin-right:0}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.jar{padding:0;border-radius:40px;width:min(82%,330px);height:auto;display:block}
+svg{display:block;width:100%;height:auto}
+.bob{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.drop{animation:drop 1.1s cubic-bezier(.4,0,.6,1.2) both}@keyframes drop{from{transform:translateY(-190px)}}
+.card{flex:1;max-height:470px;color:var(--dark);border-radius:32px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;margin-top:6px}
+.card>*{position:relative}.card .art{position:absolute;right:-34px;bottom:-34px;width:230px}
+.card .p{font-size:clamp(27px,7.6vw,33px)}.card .s{font-size:18px;max-width:24ch}
+.kind{font-weight:600}
+.play{background:var(--dark);color:var(--ink);align-self:flex-start}
+.ring{width:250px;position:relative}
+textarea{width:100%;min-height:170px;flex:1;max-height:320px;resize:none;border:0;border-radius:28px;padding:22px;background:var(--ink);color:var(--dark);font:20px/1.45 Figtree,system-ui,sans-serif}
+.note{background:var(--deep);border-radius:24px;padding:18px 20px;margin-top:14px;display:grid;gap:8px;font-size:16px}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.row{width:100%;text-align:left;color:var(--dark);border-radius:24px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.row b{font:400 21px/1.15 "Young Serif",Georgia,serif;display:block}.row small{font-size:15px;font-weight:400}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:76px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--dark)}
+.part{background:var(--deep);border-radius:22px;padding:8px 18px;min-height:60px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.part p{white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 0}.part button{margin-right:-12px;color:var(--lemon)}
+.small{font-size:15px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:28px;padding:5px;margin-top:auto}.tabs button{color:var(--soft);padding:0 8px}.tabs [aria-current]{background:var(--bg);color:var(--ink)}
+.where{text-align:right;flex:none}.dots.lit{max-width:none;padding-right:14px}.dots.lit i{background:#7a2450}.dots.lit .on{background:var(--lemon)}
+#ears{display:flex;gap:16px;justify-content:center;align-items:flex-end;height:250px;width:100%}
+#ears button{flex:1;max-width:108px;aspect-ratio:1;border-radius:50%;padding:0;background:var(--gozlem);transition:transform .35s}#ears .on{box-shadow:0 0 0 7px var(--ink)}#ears .up{transform:translateY(-105px)}
+.pads{display:flex;gap:7px;align-items:flex-end;height:270px;width:100%}.pads button{flex:1;padding:0;border-radius:18px;background:var(--gozlem)}.pads .on{background:#fff;box-shadow:0 0 0 4px var(--lemon)}
+.nb{fill:#ff9d7d;opacity:.4}.nb.blind{opacity:0}.nb.on:not(.blind){opacity:.8}.nb.lit{opacity:1;fill:#fff}
+.trail{overflow-wrap:anywhere}.rh{flex:none;gap:10px;padding:20px 22px;margin:12px 0}.rh u{text-decoration-thickness:4px;text-underline-offset:6px}
+form{display:flex;gap:8px}#word{flex:1;border:0;border-radius:28px;min-height:56px;padding:0 20px;background:var(--ink);color:var(--dark);font:20px Figtree,system-ui,sans-serif}.add{background:var(--lemon);color:var(--dark);min-height:56px;border-radius:28px}
+.tabs{grid-template-columns:repeat(3,1fr)}.tabs button{font-size:16px;padding:0 4px}
+.picks{display:grid;gap:10px}.picks button{background:var(--duygu);color:var(--dark);text-align:left;border-radius:24px;padding:16px 20px;font:400 21px/1.2 "Young Serif",Georgia,serif;min-height:64px}.picks b{font-weight:400;display:block}.picks small{font:400 15px Figtree,system-ui,sans-serif}.picks [aria-pressed=true]{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--ink)}
+#a-in:not(textarea){flex:1;border:0;border-radius:28px;min-height:56px;padding:0 20px;background:var(--ink);color:var(--dark);font:18px Figtree,system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips button{background:var(--deep);min-height:44px;padding:8px 16px;font-size:15px;text-align:left;overflow-wrap:anywhere}
+.twist{background:var(--deep);border-radius:20px;padding:4px 4px 4px 18px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}.card+.twist{margin-top:12px}.twist button{color:var(--soft);font-size:15px;min-height:44px}
+.sec{background:var(--deep);border-radius:22px;padding:14px 18px;overflow-wrap:anywhere}.sec b{font-size:15px;color:var(--soft)}.sec.on{background:var(--ink);color:var(--dark)}.sec.on b{color:#8d1c40}
+.main:disabled{opacity:.6}h1,h2{overflow-wrap:anywhere}
+.dock{position:sticky;bottom:0;margin:auto -20px -24px;padding:10px 20px 14px;background:var(--bg);display:grid;gap:8px;z-index:2}.dock .tabs{margin:0}
+.duo{display:flex;gap:8px}.idea{flex:1;background:var(--ink);color:var(--dark);min-height:52px;border-radius:26px}.duo .q{background:var(--deep);min-height:52px;border-radius:26px}
+button.jar{width:max(130px,min(82%,330px,calc((100dvh - 405px)*.84)))}.dots{flex:none}
+#sheet{border:0;padding:20px 20px 12px;margin:auto auto 0;width:100%;max-width:480px;background:var(--deep);color:var(--ink);border-radius:32px 32px 0 0;text-align:center}#sheet::backdrop{background:#1b0411c9}
+#sheet div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}#sheet div button{min-height:150px;border-radius:28px;color:var(--dark);font:400 24px "Young Serif",Georgia,serif}#sheet svg{width:48px;margin:0 auto 12px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-90px);visibility:hidden;background:var(--lemon);color:var(--dark);font-weight:600;padding:14px 22px;border-radius:26px;width:max-content;transition:transform .3s,visibility .3s;z-index:5;max-width:90%}#toast.show{transform:translate(-50%,0);visibility:visible}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}.conf i{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:conf 2.6s cubic-bezier(.3,.2,.7,1) both}@keyframes conf{to{transform:translateY(105vh) rotate(560deg)}}
+.cheer{font:400 20px/1.3 "Young Serif",Georgia,serif;color:var(--lemon);text-wrap:balance}
+@media(max-height:640px){.card .art{width:140px;right:-20px;bottom:-24px}.ring{width:190px}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style></head><body>
+<main id="app"></main><div id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+{
+/* Kartlar önceden yazılı. t: tür, k: kısa ad, p: yapılacak tek şey, s: ilk adım */
+const TYPES={gozlem:'Gözlem',karakter:'Karakter',ses:'Ses',duygu:'Duygu',soz:'Söz',not:'Aklıma geldi'};
+const CARDS=[
+['gozlem','En yakın renk','Gözüne ilk çarpan rengi şarkıda anlat.','“Bu renk bana…” diye başla.'],
+['gozlem','Pencere','Pencereden gördüğün ilk şeye bir cümle söyle.','Konuşur gibi başla, ezgi kendisi gelir.'],
+['gozlem','Eşyanın derdi','Yanındaki bir eşya şarkı söylese ne derdi?','“Ben burada…” diye başla.'],
+['gozlem','Yoldaki biri','Bugün gördüğün birini üç kelimeyle söyle.','Kim olduğu önemli değil.'],
+['gozlem','Işık','Odadaki ışığı mırıldanarak tarif et.','Söz gelmezse “mm” yeter.'],
+['gozlem','Son mesaj','Telefonuna gelen sıradan bir mesajı şarkı gibi oku.','Ne kadar sıradansa o kadar iyi.'],
+['gozlem','Hava','Bugünkü havayı bir insan gibi anlat.','“Bugün hava biraz…” diye başla.'],
+['gozlem','Bardak','Elindeki ya da masadaki bardağa bir aşk şarkısı.','Abart. Çok abart.'],
+['karakter','Son otobüs','Son otobüsü kaçırmış birisin. Ama keyfin yerinde.','“Gitti…” diye başla.'],
+['karakter','Kötü adam','Çok kibar bir kötü adamsın. Kendini tanıt.','“İyi akşamlar efendim” ile başla.'],
+['karakter','Sahne arkası','Perde açılmadan on saniye önce, içinden geçen ses ol.','Fısıldayarak başla.'],
+['karakter','Yaşlı yıldız','Eski bir gazino yıldızısın. İlk sahneni anlat.','“O gece…” diye başla.'],
+['karakter','Uzaylı','Dünyaya yeni indin. İlk gördüğün şeye hayran kaldın.','Uydurma bir dille de olur.'],
+['karakter','Kedi','Evin gerçek sahibi olan kedisin. Bir ilan ver.','“Duyduk duymadık demeyin…”'],
+['karakter','Vapur','Karşı kıyıda seni bekleyen birine sesleniyorsun.','Bir ismi uzatarak başla.'],
+['karakter','Düğün şarkıcısı','Yorgun bir düğün şarkıcısısın. Son şarkıyı anons et.','“Sevgili misafirler…” diye başla.'],
+['ses','Tek hece','Sadece “na” diyerek bir ezgi gezdir.','Nereye giderse gitsin.'],
+['ses','Parmak ritmi','Masaya parmağınla vur, üstüne mırıldan.','Önce ritim, ses sonra gelir.'],
+['ses','Çok kalın','En kalın sesinle bir ninni söyle.','“Uyu…” yeter.'],
+['ses','Etraftaki ses','Şu an duyduğun bir sesi taklit et, sonra ona cevap ver.','Buzdolabı da olur, sokak da.'],
+['ses','Soru gibi','Hep yukarı doğru biten bir ezgi mırıldan.','Soru sorar gibi.'],
+['ses','Yürüyüş','Adımlarının hızında bir şey mırıldan.','Oturuyorsan ayağını oynat.'],
+['ses','Yankı','Kısa bir ses çıkar, sonra uzaktan gelir gibi tekrarla.','“Heey… hey…”'],
+['ses','Uydurma dil','Hiçbir anlamı olmayan bir nakarat söyle.','Ağzına ilk gelen sesler.'],
+['duygu','Küçük sevinç','Bugünkü en küçük iyi şeyi söyle.','Bir çay bile olur.'],
+['duygu','Sıkıntı','Can sıkıntısını dramatik bir final şarkısı gibi söyle.','Kollar açık, son sahne.'],
+['duygu','Özlem','Özlediğin bir yemeğe seslen.','“Neredesin…” diye başla.'],
+['duygu','İnat','“Yine de” ile başlayan tek bir satır söyle.','Yine de…'],
+['duygu','Heyecan','Sahneye çıkmadan önceki kıpırtıyı sesle göster.','Söz olmadan, sadece ses.'],
+['duygu','Gece','Gece yarısı sessizliğine iyi geceler de.','Neredeyse fısıltı.'],
+['duygu','Gurur','Kimsenin fark etmediği bir şeyin için kendine marş söyle.','“Ta-ta-taam!” ile başla.'],
+['duygu','Merak','Cevabını bilmediğin bir soruyu şarkı gibi sor.','“Acaba…” diye başla.']
+].map(([t,k,p,s],i)=>({i,t,k,p,s}));
+const NUDGES=['Sonra ne oldu?','Söz yoksa sadece mırıldan.','Biri sana cevap verse ne derdi?','“Ama” ile başlayan bir satır.','Aklına ilk gelen kelimeyle devam et.','Nakarat gibi tek bir cümle.','Ertesi sabah ne oldu?'];
+const PLENTY=120, CAP=600; // saniye: iki dakika yeter; on dakikada kayıt kendiliğinden kavanoza düşer
+
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('kivilcim.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kivilcim.'+k,JSON.stringify(v))}catch{}}};
+
+/* Saklama: IndexedDB, yalnızca bu cihazda. */
+let db=null,sparks=[],kept=true;
+const openDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('kivilcim',1);r.onupgradeneeded=()=>r.result.createObjectStore('sparks',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,fn)=>new Promise((ok,no)=>{const t=db.transaction('sparks',mode),r=fn(t.objectStore('sparks'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+const put=async s=>{try{await tx('readwrite',o=>o.put(s))}catch{kept=false}};
+
+let cur=null; // {card,spark,swapped,nudge,draft,at}
+let screen='home',openId=null,micMsg=false;
+const keep=()=>{if(cur)cur.at=Date.now();ls.set('cur',cur)};
+const byId=id=>sparks.find(s=>s.id===id);
+const info=s=>s.card===-2?noteInfo(s):s.card<0?{k:esc(s.title),p:'Kafiye zincirinden kalan satır.',s:'',t:'soz'}:CARDS[s.card]; // -1: Kafiye zincirinden gelen satır
+const card=()=>info(cur);
+
+function draw(){
+  const seen=ls.get('seen',[]);let pool=CARDS.filter(c=>!seen.includes(c.i));
+  if(!pool.length){pool=CARDS.filter(c=>c.i!==seen.at(-1));ls.set('seen',[])}
+  const last=CARDS[seen.at(-1)]?.t,other=pool.filter(c=>c.t!==last),c=pick(other.length?other:pool);
+  ls.set('seen',[...ls.get('seen',[]),c.i]);return c.i;
+}
+const fresh=()=>{cur={card:draw(),spark:null,swapped:false,nudge:null,draft:''};keep();go('card')};
+const addTo=s=>{cur={card:s.card,title:s.title,spark:s.id,swapped:true,nudge:pick(NUDGES),draft:''};keep()};
+function start(){
+  const n=ls.get('since',0);
+  if(sparks.length&&n>=2){ls.set('since',0);const old=sparks.length>1?sparks.slice(0,-1):sparks;addTo(pick(old));cur.back=true;keep();return go('card')}
+  ls.set('since',n+1);fresh();
+}
+async function store(part,then){
+  const from=cur.from,ok=part.kind==='text'?hasWords(part.text):part.heard===true;
+  doneMsg=ok?say(cur.spark?'ek':part.kind==='text'?'yazi':'ses'):part.heard===false?'Kayıt duruyor. İçinde pek ses duyamadım.':'';
+  then??=from?()=>{land(from);toast(kept?'Kavanozda.'+(doneMsg?' '+doneMsg:''):'Tarayıcı saklamaya izin vermedi, sayfa kapanınca gider.')}:()=>go('done');
+  part.at=Date.now();
+  let s=cur.spark&&byId(cur.spark);
+  if(!s){s={id:'k'+Date.now(),card:cur.card,title:cur.title,at:part.at,parts:[]};sparks.push(s);cur.spark=s.id}
+  s.parts.push(part);openId=s.id;const p=put(s);
+  cur.draft='';ls.set('cur',null);then();await p;
+  if(!kept&&screen==='done')go('done');
+}
+
+/* Kayıt */
+let rec=null,stream=null,t0=0,tick=0,ctx=null;
+async function record(){
+  if(rec||record.busy)return;record.busy=true;hush();keep();micMsg=false;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const type=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    const r=rec=new MediaRecorder(stream,type?{mimeType:type}:{}),bits=[];
+    r.ondataavailable=e=>e.data.size&&bits.push(e.data);
+    r.onstop=async()=>{
+      const ms=Date.now()-t0,secs=Math.round(ms/1000),h=heardOf(frames,.05);free();
+      if(!bits.length)return go('card');
+      if(ms<1200&&h.ok===false&&h.any<.006){go('card');return toast('Çok kısa oldu, kaydedilmedi.')} // yanlışlıkla dokunma
+      const b=new Blob(bits,{type:r.mimeType||bits[0].type});
+      store({kind:'audio',type:b.type,secs,heard:h.ok,buf:await b.arrayBuffer()});
+    };
+    stream.getTracks()[0].onended=finish;
+    r.start();t0=Date.now();go('rec');listen();
+    tick=setInterval(()=>{
+      const s=(Date.now()-t0)/1000,a=document.getElementById('arc'),l=document.getElementById('line');
+      if(a)a.style.strokeDashoffset=100-Math.min(100,s/PLENTY*100);
+      if(l&&s>=PLENTY&&!l.dataset.x){l.dataset.x=1;l.textContent='Bu kadarı yeter. İstersen devam et.'}
+      if(s>=CAP)finish();
+    },500);
+  }catch{free();micMsg=true;go('card')}
+  record.busy=false;
+}
+let frames=[],mt=0;
+function listen(){ // kıvılcım sese göre büyür; aynı ölçüm kayıtta ses olup olmadığını söyler
+  frames=[];
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume?.().catch(()=>{});const an=ctx.createAnalyser();an.fftSize=2048;
+    ctx.createMediaStreamSource(stream).connect(an);const d=new Float32Array(2048);let v=0;
+    mt=setInterval(()=>{an.getFloatTimeDomainData(d);const f=frame(d,ctx.sampleRate);frames.push(f);
+      v=v*.5+Math.min(1,f[0]*6)*.5;const g=document.getElementById('voice');if(g)g.style.transform=`scale(${1+v*.28})`},50);
+  }catch{}
+}
+const finish=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
+function free(){clearInterval(tick);clearInterval(mt);stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});ctx?.close().catch(()=>{});rec=stream=ctx=null}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+addEventListener('pagehide',finish);
+
+/* Dinleme: tek ses öğesi, parçalar art arda */
+const au=new Audio();let queue=[],url='',on=null;
+const label=()=>document.querySelectorAll('[data-pl]').forEach(b=>b.textContent=b.dataset.pl===on?'Durdur':b.dataset.t);
+function hush(){queue=[];on=null;au.pause();label()}
+function next(){const p=queue.shift();if(!p)return hush();URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([p.buf],{type:p.type}));au.src=url;au.play().catch(()=>{if(on)hush()})}
+au.onended=next;au.onerror=()=>{if(on)next()};
+function play(key,parts){if(on===key)return hush();hush();on=key;queue=parts.filter(p=>p.kind==='audio');next();label()}
+
+/* Çizimler */
+const flame=(c,face,g='')=>`<g ${g}><path d="M0-40C6-22 27-12 27 9 27 26 15 36 0 36S-27 26-27 9C-27-4-18-9-14-20-9-14-6-14-5-12-7-24-4-33 0-40Z" fill="${c}"/><path d="M0 36C15 36 27 26 27 9 27-2 21-10 15-17 20 4 14 24-8 35Z" fill="#340a22" opacity=".13"/>${face?'<g fill="#340a22"><circle cx="-8" cy="10" r="2.8"/><circle cx="8" cy="10" r="2.8"/></g><path d="M-5 18Q0 22 5 18" fill="none" stroke="#340a22" stroke-width="2.4" stroke-linecap="round"/>':''}</g>`;
+const col=s=>`var(--${info(s).t})`;
+function jar(drop){
+  const last=sparks.slice(-22),bits=last.map((s,i)=>{const r=Math.floor(i/6),x=[155,117,193,80,230,136][i%6]+(r%2?9:0),y=320-r*33-(i%6===5?26:0);
+    return `<g transform="translate(${x} ${y}) rotate(${(i*47)%50-25}) scale(${.55+Math.min(s.parts.length-1,5)*.045})">${flame(col(s),0,drop&&s.id===openId?'class="drop"':'')}</g>`}).join('');
+  const y=last.length>12?130:last.length?190:236;
+  return `<svg viewBox="0 0 310 370" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#ffc4d4" stop-opacity=".34"/><stop offset="1" stop-color="#ffc4d4" stop-opacity=".12"/></linearGradient></defs>
+<ellipse cx="160" cy="352" rx="136" ry="13" fill="#340a22"/>
+<path d="M72 62H238C240 84 280 92 280 134V306C280 334 262 348 236 348H74C48 348 30 334 30 306V134C30 92 70 84 72 62Z" fill="url(#gl)" stroke="#ffc4d4" stroke-width="3"/>
+${bits}<g transform="translate(155 ${y}) scale(1.25)">${flame('var(--lemon)',1,'class="bob"')}</g>
+<path d="M52 140C52 116 66 108 76 100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M52 160V262" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".4"/>
+<rect x="62" y="22" width="186" height="42" rx="11" fill="#ff9d7d"/><path d="M190 22H237Q248 22 248 33V53Q248 64 237 64H190Z" fill="#340a22" opacity=".14"/><path d="M76 33H176" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>`}
+const ART={
+not:'<path d="M110 22C60 22 34 58 38 98 41 126 66 138 70 164H150C154 138 179 126 182 98 186 58 160 22 110 22Z" fill="#fff"/><path d="M128 24C166 30 185 62 182 98 179 126 154 138 150 164H128C160 120 162 70 128 24Z" fill="#c8401f" opacity=".2"/><rect x="76" y="172" width="68" height="12" rx="6" fill="#c8401f"/><rect x="84" y="190" width="52" height="12" rx="6" fill="#c8401f"/>',
+soz:'<g fill="none" stroke-width="17"><rect x="18" y="96" width="92" height="54" rx="27" stroke="#fff" transform="rotate(-32 64 123)"/><rect x="92" y="56" width="92" height="54" rx="27" stroke="#b3245c" transform="rotate(-32 138 83)"/></g>',
+gozlem:'<path d="M10 110Q110 10 210 110Q110 210 10 110Z" fill="#fff"/><circle cx="110" cy="110" r="46" fill="#1f6f9c"/><circle cx="110" cy="110" r="21" fill="#340a22"/><circle cx="126" cy="93" r="9" fill="#fff"/>',
+karakter:'<path d="M36 40Q110 66 184 40V112Q184 190 110 212 36 190 36 112Z" fill="#fff"/><path d="M110 53Q150 53 184 40V112Q184 190 110 212Z" fill="#c8401f" opacity=".22"/><path d="M58 102Q76 84 94 102M126 102Q144 84 162 102" fill="none" stroke="#340a22" stroke-width="9" stroke-linecap="round"/><path d="M70 138Q110 190 150 138Z" fill="#340a22"/>',
+ses:'<g fill="none" stroke-linecap="round" stroke-width="15"><path d="M34 88V132" stroke="#e0532f"/><path d="M66 56V164" stroke="#fff"/><path d="M98 78V142" stroke="#e0532f"/><path d="M130 30V190" stroke="#fff"/><path d="M162 66V154" stroke="#e0532f"/><path d="M194 94V126" stroke="#fff"/></g>',
+duygu:'<path d="M110 190C30 138 22 96 34 70 50 36 94 38 110 76 126 38 170 36 186 70 198 96 190 138 110 190Z" fill="#fff"/><path d="M110 190C190 138 198 96 186 70 178 53 163 45 149 46 176 84 160 140 110 190Z" fill="#7a2fa0" opacity=".25"/>'};
+const face=c=>`<section class="card" style="background:var(--${c.t})"><svg class="art" viewBox="0 0 220 220" aria-hidden="true">${micMsg?'':ART[c.t]}</svg>`;
+const day=t=>{const a=new Date(t),b=new Date(),d=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);return d<1?'Bugün':d<2?'Dün':a.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})};
+const back=a=>`<button class="back" data-a="${a}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5L7.5 12L14.5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Geri</button>`;
+const top_=a=>`<div class="top">${back(a)}</div>`;
+const dock=(t='')=>`<div class="dock"><div class="duo"><button class="idea" data-a="idea">Aklıma geldi</button>${t?'<button class="q" data-a="jar">Kavanoz</button>':''}</div>${t}</div>`;
+const tabs=t=>dock(`<nav class="tabs"><button data-a="home"${t==='home'?' aria-current="page"':''}>Kıvılcım</button><button data-a="gym"${t==='gym'?' aria-current="page"':''}>Jimnastik</button><button data-a="atolye"${t==='atolye'?' aria-current="page"':''}>Atölye</button></nav>`);
+const hasAudio=s=>s.parts.some(p=>p.kind==='audio');
+
+const V={
+home:()=>`<div class="top" style="justify-content:flex-end"></div>
+<div class="mid"><h1 tabindex="-1">Düşünme, başla.</h1><p class="q">Yarım kalsa da sayılır.</p><button class="jar" data-a="jar" aria-label="Kavanozu aç">${jar()}</button></div>
+<div class="foot" style="margin-bottom:8px"><button class="main" data-a="start">Başla</button></div>${tabs('home')}`,
+card(){const c=card(),s=cur.spark&&byId(cur.spark);
+return top_('later')+face(c)+(s?`<span class="kind">${cur.back?'Bunu hatırladın mı?':'Kaldığı yerden'}</span><h1 class="p" tabindex="-1">${c.k}</h1>${hasAudio(s)?'<button class="play" data-a="hear" data-pl="hear" data-t="Dinle">Dinle</button>':s.card===-2&&s.parts.length<2?'':`<p class="s">“${esc(s.parts.at(-1).text.slice(0,120))}”</p>`}<p class="s"><b>Bir satır daha ekler misin?</b><br>${cur.nudge}</p>`
+:`<span class="kind">${TYPES[c.t]}</span><h1 class="p" tabindex="-1">${c.p}</h1><p class="s">${c.s}</p>`)+`</section>`+
+(micMsg?`<div class="note"><b>Mikrofon burada açılmadı.</b><span>Telefon sorarsa izin ver. Sormuyorsa Ayarlar’dan bu sayfanın mikrofon iznini aç. İstersen şimdi yaz ya da telefonundaki bir ses kaydını seç.</span></div><div class="foot"><button class="main" data-a="write">Yaz</button><div><label class="file q">Ses dosyası seç<input id="file" type="file" accept="audio/*,.m4a"></label><button class="q" data-a="rec">Mikrofonu dene</button></div></div>`
+:`<div class="foot"><button class="main" data-a="rec">Kaydet</button><div>${cur.back?'<button class="q" data-a="fresh">Yeni kart ver</button>':cur.swapped?'':'<button class="q" data-a="swap">Başka kart</button>'}<button class="q" data-a="write">Yazayım</button></div></div>`)},
+rec(){const c=card();return `<div class="mid"><h1 class="p" tabindex="-1" style="font-size:25px">${cur.spark?cur.nudge||'Kaldığın yerden devam.':c.p}</h1>
+<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#340a22"/><circle id="arc" cx="100" cy="100" r="92" pathLength="100" fill="none" stroke="var(--soft)" stroke-width="5" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/><g transform="translate(100 104) scale(1.6)"><g id="voice">${flame('var(--lemon)',1)}</g></g></svg></div>
+<p id="line" class="q" aria-live="polite">Kaydediyor. Buradayım.</p></div><div class="foot"><button class="main" data-a="stop">Bırak</button><p class="small">Nerede bırakırsan orada kalır.</p></div>`},
+write:()=>top_(cur.from?'later':'card')+`<h1 class="p" tabindex="-1" style="font-size:25px;margin:4px 0 18px">${cur.spark?cur.nudge||'Kaldığın yerden devam.':card().p}</h1><textarea id="txt" aria-label="Kıvılcım" placeholder="Tek kelime de olur">${esc(cur.draft||'')}</textarea><div class="foot"><button class="main" data-a="saveText">Kavanoza at</button></div>`,
+done:()=>`<div class="mid"><h1 tabindex="-1">Kavanozda.</h1><p class="${kept&&doneMsg&&!doneMsg.startsWith('Kayıt duruyor')?'cheer':'q'}">${kept?doneMsg||'Bu kadar. Kapatabilirsin.':'Tarayıcı saklamaya izin vermedi. Sayfa kapanınca bu kayıt gider.'}</p><div class="jar">${jar(1)}</div></div><div class="foot"><button class="main" data-a="home">Tamam</button><button class="q" data-a="more">Biraz daha devam edeyim</button></div>`,
+jar:()=>top_('jarBack')+`<h1 tabindex="-1">Kavanoz</h1>`+(sparks.length?`<ul>${[...sparks].reverse().map(s=>`<li><button class="row" data-a="open" data-id="${s.id}" style="background:${col(s)}"><span><b>${info(s).k}</b><small>${day(s.at)}, ${hasAudio(s)?s.parts.some(p=>p.kind==='text')?'ses ve yazı':'ses':'yazı'}</small></span><span class="dots" aria-hidden="true">${'<i></i>'.repeat(Math.min(s.parts.length,12))}</span></button></li>`).join('')}</ul>`:`<div class="mid"><div class="jar">${jar()}</div><p class="q">İlk kıvılcım buraya düşecek.</p></div>`)+`<p class="small" style="margin-top:22px">Kayıtlar sadece bu cihazda, bu tarayıcıda durur. Tarayıcı verilerini silersen onlar da silinir.${ls.get('saved',0)?` Son yedek: ${day(ls.get('saved',0)).toLocaleLowerCase('tr')}.`:''}</p><div style="margin:6px -16px 16px;display:flex;flex-wrap:wrap"><button id="bkb" data-a="backup" hidden>Yedekle</button><label class="file q">Yedekten geri yükle<input id="restore" type="file" accept=".zip,application/zip"></label></div><p id="bk" class="small" role="status" style="margin-bottom:14px"></p>${dock()}`,
+one(){const s=byId(openId),c=info(s);return top_('jarIn')+`<h1 tabindex="-1"${s.card===-2?' style="font-size:27px"':''}>${c.k}</h1><p class="q" style="margin-top:8px">${c.p}</p><ul>${s.parts.map((p,i)=>`<li class="part">${p.kind==='text'?`<p>${esc(p.text)}</p>`:`<span>${i?'Eklenen satır':'İlk kıvılcım'}</span><button data-a="part" data-i="${i}" data-pl="p${i}" data-t="Dinle">Dinle</button>`}</li>`).join('')}</ul>
+<div class="foot" style="margin-top:auto;padding-top:24px"><button class="main" data-a="grow">Bir satır daha</button>${s.parts.filter(p=>p.kind==='audio').length>1?'<button data-a="all" data-pl="all" data-t="Baştan sona dinle">Baştan sona dinle</button>':''}<button data-a="toAtolye">Atölye’ye taşı</button><button class="q" data-a="del">Sil</button></div>`},
+del:()=>`<div class="mid"><h1 tabindex="-1">Silinsin mi?</h1><p class="q">“${info(byId(openId)).k}” ve ona eklenen satırlar gider. Geri gelmez.</p></div><div class="foot"><button class="main" data-a="open" data-id="${openId}">Kalsın</button><button class="q" data-a="delYes">Sil</button></div>`
+};
+function go(v){screen=v;app.innerHTML=V[v]();scrollTo(0,0);app.querySelector('h1')?.focus({preventScroll:true});label()}
+
+const A={
+home(){hush();stopTake();stopBed();cur=null;micMsg=false;ls.set('cur',null);go('home')},start,fresh(){hush();fresh()},
+swap(){cur.card=draw();cur.swapped=true;keep();go('card')},
+rec:record,stop:finish,card:()=>go('card'),write(){hush();go('write');document.getElementById('txt').focus()},
+saveText(){const t=document.getElementById('txt').value.trim();if(t)store({kind:'text',text:t});else document.getElementById('txt').focus()},
+more(){addTo(byId(openId));go('card')},grow(){hush();addTo(byId(openId));go('card')},
+jar(){if(['home','gym','atolye'].includes(screen))jarFrom=screen;hush();cur=null;go('jar');archiveTools()},jarIn:()=>A.jar(),jarBack:()=>land(jarFrom),open(b){openId=b.dataset.id;go('one')},
+hear:()=>play('hear',byId(cur.spark).parts),all:()=>play('all',byId(openId).parts),
+part:b=>play('p'+b.dataset.i,[byId(openId).parts[b.dataset.i]]),
+del(){hush();go('del')},
+async delYes(){const id=openId;sparks=sparks.filter(s=>s.id!==id);A.jar();try{await tx('readwrite',o=>o.delete(id))}catch{}}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+app.addEventListener('input',e=>{if(e.target.id==='txt'){cur.draft=e.target.value;keep()}});
+app.addEventListener('change',async e=>{const f=e.target.id==='file'&&e.target.files[0];if(f){micMsg=false;store({kind:'audio',type:f.type||'audio/mp4',secs:0,buf:await f.arrayBuffer()})}});
+
+/* ---------- Jimnastik ---------- */
+const gym=Object.assign({stars:{},lv:{},best:{},base:null},ls.get('gym',{}));
+const saveGym=()=>ls.set('gym',gym);
+const GAMES={
+kulak:{n:'Kulak',d:'İnceyi bul, ezgiyi aklında tut.',w:'Sessiz, kulaklıkla',c:'gozlem'},
+kafiye:{n:'Kafiye zinciri',d:'Sesi tut, anlamı kaydır.',w:'Sessiz, yazarak',c:'soz'},
+yanki:{n:'Yankı',d:'Duy, geri söyle, sesinin çizgisini gör.',w:'Sesli, evde',c:'karakter'}};
+/* Takımyıldızlar: her tur bir yıldız ekler, hiçbiri silinmez */
+const FIGS={
+kulak:[['Kulaklık',[[16,88],[6,72],[10,46],[24,22],[50,11],[76,22],[90,46],[94,72],[84,88],[76,68]]],
+ ['Salyangoz',[[52,52],[60,46],[62,58],[50,66],[38,56],[42,36],[62,30],[78,46],[76,70],[52,84],[22,80],[6,62]]],
+ ['Çan',[[50,8],[36,20],[30,44],[22,66],[10,78],[38,80],[50,93],[62,80],[90,78],[78,66],[70,44],[64,20]]]],
+kafiye:[['Uçurtma',[[62,6],[36,22],[42,50],[78,34],[62,6],[42,50],[34,62],[42,72],[28,80],[34,92],[18,96]]],
+ ['Balık',[[6,50],[24,32],[48,26],[68,40],[92,22],[84,50],[92,78],[68,60],[48,74],[24,68]]],
+ ['Anahtar',[[24,10],[8,26],[14,46],[34,48],[44,30],[36,14],[40,42],[58,60],[76,78],[88,68],[80,60],[90,92]]]],
+yanki:[['Kuş',[[4,30],[24,24],[42,40],[52,60],[66,36],[94,14],[82,44],[66,66],[48,76],[30,92],[34,66]]],
+ ['Balina',[[4,34],[16,48],[30,40],[50,34],[74,40],[92,58],[84,76],[56,82],[30,74],[16,48],[8,64]]],
+ ['Ay',[[62,6],[38,12],[20,30],[14,54],[24,76],[44,90],[68,90],[86,78],[62,72],[48,54],[48,28]]]]};
+function figsOf(g){let n=gym.stars[g]||0,k=0;const full=[];for(;;){const f=FIGS[g][k%3];if(n<f[1].length)return{full,now:f,n};full.push(f);n-=f[1].length;k++}}
+const spark4=(x,y,r,c,cl='')=>`<g transform="translate(${x} ${y})"><path ${cl} d="M0-${r}Q${r*.16}-${r*.16} ${r} 0Q${r*.16} ${r*.16} 0 ${r}Q-${r*.16} ${r*.16}-${r} 0Q-${r*.16}-${r*.16} 0-${r}Z" fill="${c}"/></g>`;
+const figure=(pts,n,c,r,drop)=>`<path d="M${pts.slice(0,n).join('L')}" fill="none" stroke="${c}" stroke-width="${r/6}" opacity=".6"/>${pts.slice(0,n).map((p,i)=>spark4(p[0],p[1],r,i===n-1&&drop?'#fff':c,i===n-1&&drop?'class="drop"':'')).join('')}`;
+const DUST=Array.from({length:46},(_,i)=>`<circle cx="${(i*83)%350}" cy="${(i*47+i*i*3)%215}" r="${i%5?.8:1.5}" fill="#ffc4d4" opacity="${.3+(i%4)*.12}"/>`).join('');
+function sky(){const none=!Object.values(gym.stars).some(Boolean);return `<svg viewBox="0 0 350 262" aria-hidden="true"><rect width="350" height="262" rx="32" fill="#260518"/>${DUST}${none?'<text x="175" y="98" text-anchor="middle" font-size="17" fill="#ffeef2">Her tur buraya bir yıldız ekler.</text>':''}
+<path d="M0 226Q90 196 190 222T350 208V230Q350 262 318 262H32Q0 262 0 230Z" fill="#7a2450"/><path d="M0 244Q130 214 350 240Q346 262 318 262H32Q4 262 0 244Z" fill="#5c183c"/>
+${Object.keys(GAMES).map((g,i)=>{const f=figsOf(g),c=`var(--${GAMES[g].c})`;return `<g transform="translate(${16+i*112} 62)">${f.full.slice(-8).map((o,k)=>`<g transform="translate(${(k%4)*25} ${-48+Math.floor(k/4)*25}) scale(.2)">${figure(o[1],99,c,11)}</g>`).join('')}<g transform="translate(0 6) scale(.92)">${f.n?figure(f.now[1],f.n,c,7.5):''}</g><text x="47" y="122" text-anchor="middle" font-size="14" font-weight="600" fill="${c}">${GAMES[g].n.split(' ')[0]}</text></g>`}).join('')}
+<g transform="translate(232 200) scale(.62)">${flame('var(--lemon)',1,'class="bob"')}</g></svg>`}
+
+/* Ses üretimi */
+let ac=null,run=0,G=null,gm=null;
+const session=t=>{try{navigator.audioSession.type=t}catch{}}; // iPhone sessiz moddayken de duyulsun
+function unlock(){if(!ac){session('playback');ac=new (window.AudioContext||window.webkitAudioContext)()}if(ac.state!=='running')ac.resume().catch(()=>{})}
+const hz=m=>440*2**((m-69)/12);
+const VOICE=[ // yumuşak tuş, tel, üfleme, çan
+{p:[[1,1],[2,.28],[3,.1]],a:.03,s:.17},{p:[[1,1],[2,.5],[3,.3],[4,.16],[5,.09]],a:.006,s:.1},{p:[[1,1],[2,.1],[3,.16]],a:.07,s:.24},{p:[[1,1],[3,.22],[4.02,.1]],a:.005,s:.12}];
+let vo=VOICE[0];
+function tone(m,d){
+  const t=ac.currentTime+.02,g=ac.createGain();g.connect(ac.destination);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+vo.a);g.gain.setTargetAtTime(vo.s,t+vo.a+.02,.15);g.gain.setTargetAtTime(0,t+d*.82,.05);
+  for(const[k,v]of vo.p){const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=hz(m)*k;q.gain.value=v;o.connect(q);q.connect(g);o.start(t);o.stop(t+d+.3)}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function seq(notes,d,cb,rh){ // rh: notaların uzunluk oranları
+  const id=++run;await sleep(250);for(let i=0;i<notes.length;i++){if(id!==run)return false;const x=d*(rh?.[i]||1);tone(notes[i],x);cb?.(i);await sleep(x*1000);if(id!==run)return false;cb?.(-1);await sleep(70)}if(id!==run)return false;cb?.(-1);return true}
+const $=i=>document.getElementById(i);
+const tell=t=>{const e=$('msg');if(e)e.textContent=t};
+const SC={major:[0,2,4,5,7,9,11,12],minor:[0,2,3,5,7,8,10,12],hicaz:[0,1,4,5,7,8,10,12],
+penta:[0,2,4,7,9,12,14,16],nihavent:[0,2,3,5,7,8,11,12],dor:[0,2,3,5,7,9,10,12],blues:[0,3,5,6,7,10,12,15],kurdi:[0,1,3,5,7,8,10,12],ussak:[0,1.5,3,5,7,8,10,12],lidya:[0,2,4,6,7,9,11,12]};
+const SCN={hicaz:'Hicaz havası',nihavent:'Nihavent havası',blues:'Blues havası',kurdi:'Kürdi havası',ussak:'Uşşak havası',penta:'Beş sesli dizi',lidya:'Masal havası',dor:'Eski zaman havası'};
+const FAM={major:['major','major','penta','lidya'],minor:['minor','nihavent','dor','blues'],hicaz:['hicaz','kurdi','ussak']};
+const scaleFor=(f,span)=>pick(FAM[f].filter(k=>SC[k][span-1]<=12));
+/* Ezgi dağarcığı: her rakam dizinin bir basamağı. Dizi, ritim ve çalgıyla birleşince her biri başka duyulur */
+const TUNES=('01 10 02 20 12 21 04 40 13 31 '+
+'012 210 020 202 102 120 011 122 101 212 024 420 042 240 034 043 134 431 030 414 '+
+'0121 0210 2101 0012 2012 1021 0242 4210 0234 0424 4342 0432 2434 1343 0412 3012 4024 2042 '+
+'01210 02420 43210 01234 02120 04321 24210 00424 42343 03210 01432 21042 40123 23410 12340 45420 05432 02454 '+
+'012320 024320 432120 042310 454320 013542 024542 543210 004321 210124 232101 501234 345210 024675 765432 '+
+'0123210 0243210 0454320 4321012 0246542 0135310 7654321 0422310 2345432 5432345 0047654 2420135 '+
+'01234321 02465420 45432100 01020304 76543210 04321234 24235310 00224420 75645342 05431023 43215432 02135420').split(' ').map(t=>[...t].map(Number));
+const RHY={2:[[1,1],[1,1.5],[1.5,1]],3:[[1,1,1],[1,1,1.8],[.7,.7,1.6],[1.5,.7,1.2]],4:[[1,1,1,1],[1,.7,.7,1.6],[1.5,.7,1,1.4],[.7,.7,1,1.6]],5:[[1,1,1,1,1.4],[.7,.7,1,1,1.6],[1.4,.7,1.4,.7,1.5],[1,1,.7,.7,1.7]],6:[[1,1,1,1,1,1.4],[1,.7,.7,1,1,1.6],[.7,.7,1.3,.7,.7,1.6]],7:[[1,1,1,1,1,1,1.4],[.7,.7,1,.7,.7,1,1.6]],8:[[1,1,1,1,1,1,1,1.4],[.7,.7,1,1,.7,.7,1,1.6],[1,.7,.7,1,1,.7,.7,1.6]],9:[[1,1,1,1,1,1,1,1,1.4]]};
+function tune(n,span,leap,key=''){ // son çıkanları tekrar etmez
+  const old=ls.get('tunes',[]),o=TUNES.filter(t=>t.length===n&&Math.max(...t)<span&&!old.includes(key+t.join(''))),m=o.length&&Math.random()<.75?pick(o):walk(n,span,leap);
+  ls.set('tunes',[...old,key+m.join('')].slice(-30));return m}
+function walk(n,span,leap){ // yan yana gezen, arada sıçrayan ezgi
+  const a=[Math.floor(Math.random()*span)];
+  while(a.length<n){const p=a.at(-1),o=[];for(let k=0;k<span;k++)if(k!==p&&Math.abs(k-p)<=leap)o.push(k);a.push(pick(o))}return a}
+
+/* Zorluk sessizce iner çıkar; ekranda sadece ulaşılan yer yazar */
+const LV={
+kulak:[{i:7},{i:4},{i:2},{m:3,p:3},{i:1},{m:4,p:4},{i:.5},{m:5,p:5},{i:.35},{m:5,p:5,dark:1},{i:.25},{m:6,p:6,dark:1},{i:.18},{m:7,p:7,dark:1},{i:.12},{m:8,p:8,dark:1},{m:9,p:8,dark:1}],
+yanki:[{n:2,sp:3},{n:3,sp:3},{n:3,sp:5},{n:4,sp:5},{n:4,sp:5,sc:'minor'},{n:4,sp:5,blind:1},{n:5,sp:5,sc:'hicaz'},{n:5,sp:6,sc:'minor',blind:1},{n:6,sp:6,sc:'hicaz'},{n:6,sp:8,blind:1},{n:7,sp:8,sc:'minor'},{n:8,sp:8,sc:'hicaz',blind:1}],
+kafiye:[{n:4,e:2},{n:5,e:2,soft:1},{n:5,e:3,soft:1},{n:6,e:3,soft:1,syl:1},{n:6,e:3,ab:1},{n:8,e:3,ab:1,soft:1},{n:8,e:3,ab:1,soft:1,syl:1},{n:10,e:3,ab:1,soft:1,syl:1}]};
+const lvl=g=>LV[g][Math.min(gym.lv[g]||0,LV[g].length-1)];
+function mile(g,k){const l=LV[g][k];if(!l)return'';
+  if(g==='kulak')return l.m?`${l.m} notalık ezgiyi ${l.dark?'ışık olmadan ':''}aklında tutuyorsun.`:l.i>1?'İnceyle kalını ayırıyorsun.':l.i===1?'Yarım sesi ayırt ediyorsun.':l.i===.5?'Yarım sesin yarısını duyuyorsun.':l.i===.25?'Yarım sesin dörtte birini duyuyorsun.':l.i<.25?'Neredeyse aynı iki sesi ayırıyorsun.':'Piyanoda olmayan aralıkları duyuyorsun.';
+  if(g==='yanki')return `${l.n} notalık ezgiyi ${l.blind?'görmeden ':''}geri söylüyorsun${l.sc==='hicaz'?', üstelik makam havasında':''}.`;
+  return ['Dört halkalı zincir kurdun.','Kafiyeyi tutup anlamı kaydırdın.','Üç harfli zengin kafiye kurdun.','Kafiyeyle birlikte heceyi de tuttun.','İki kafiyeyi çapraz ördün.','Sekiz halkalı çapraz zincir kurdun.','Çapraz zincirde heceyi de tuttun.','On halkalı çapraz zincir kurdun.'][k]}
+function grade(ok,need=1){const g=G.g,l=Math.min(gym.lv[g]||0,LV[g].length-1);
+  if(ok){G.miss=0;if(++G.hit>=need){G.hit=0;if(l+1>(gym.best[g]||0)){gym.best[g]=l+1;G.up=1}gym.lv[g]=Math.min(l+1,LV[g].length-1)}}
+  else{G.hit=0;if(++G.miss>1){G.miss=0;gym.lv[g]=Math.max(0,l-1)}}
+  saveGym()}
+function begin(g){hush();unlock();run++;G={g,real:0,done:0,hit:0,miss:0,up:0,total:{kulak:5,yanki:4,kafiye:0}[g]};({kulak:nextEar,yanki:startEcho,kafiye:startRhyme})[g]()}
+function leave(){run++;closeMic()}
+function star(){leave();if(!G.real){A.gym();if(G.done)toast('Bu tur boş geçti, gökyüzü aynı.');return}G.msg=G.up?mile(G.g,gym.best[G.g]-1):say(G.g);gym.stars[G.g]=(gym.stars[G.g]||0)+1;saveGym();go('star')}
+const step=()=>{G.done++;return G.done>=G.total};
+const gtop=()=>`<div class="top">${back('gymOut')}<span class="dots lit" aria-hidden="true">${Array.from({length:G.total},(_,i)=>`<i${i<G.done?' class="on"':''}></i>`).join('')}</span></div>`;
+
+/* Kulak */
+function nextEar(){
+  const l=lvl('kulak');G.slip=0;G.re=2;G.wait=true;G.l=l;vo=pick(VOICE);
+  if(l.m){const f=pick(l.m>4?['major','minor','hicaz']:l.m>3?['major','minor']:['major']),sc=scaleFor(f,Math.min(l.p,6)),root=60+Math.floor(Math.random()*5);G.pads=SC[sc].slice(0,l.p).map(x=>x+root);G.mel=tune(l.m,l.p,l.m>5?4:2,sc);G.rh=pick(RHY[l.m]);G.at=0}
+  else{const n=l.i>2?2:3,b=57+Math.random()*12;G.top=Math.floor(Math.random()*n);G.tones=Array.from({length:n},(_,i)=>i===G.top?b+l.i:b)}
+  go('kulak');hearEar();
+}
+async function hearEar(lit){
+  G.wait=true;const l=G.l,els=[...app.querySelectorAll('[data-n]')],on=i=>els.forEach((e,k)=>e.classList.toggle('on',k===i));
+  if(l.m){tell('Dinle.');const show=lit||!l.dark;if(!await seq(G.mel.map(k=>G.pads[k]),l.m>6?.36:.45,i=>on(i<0?-1:show||!i?G.mel[i]:-1),G.rh))return;G.at=0;G.wait=false;tell('Şimdi sen dokun.')}
+  else{tell('Dinle.');if(!await seq(G.tones,.7,on))return;if(G.over)return;G.wait=false;tell('En ince olana dokun.')}
+}
+async function tapEar(b){
+  if(G.wait)return;const n=+b.dataset.n,l=G.l;unlock();G.real++;
+  if(l.m){
+    tone(G.pads[n],.35);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),220);
+    if(n===G.mel[G.at]){if(++G.at<G.mel.length)return;G.wait=true;tell('Tam o ezgi.');if(!G.slip)grade(1);return after(900)}
+    G.wait=true;const id=run;await sleep(650);if(id!==run)return;
+    if(!G.slip++){tell('Bir daha duy.');await sleep(500);return id===run&&hearEar(1)}
+    grade(0);if(!await seq(G.mel.map(k=>G.pads[k]),.45,i=>app.querySelectorAll('[data-n]').forEach((e,k)=>e.classList.toggle('on',i>=0&&k===G.mel[i])),G.rh))return;
+    tell('Bu ezgi böyleydi.');return nextBtn();
+  }
+  G.wait=true;const hit=n===G.top;grade(hit,l.i>2?1:2);
+  $('ears').children[G.top].classList.add('up');
+  if(hit){tell('Evet, ince olan bu.');return after(1000)}
+  tell('Bir daha duy, ince olan yukarıda.');const els=[...$('ears').children];
+  if(!await seq(G.tones,.7,i=>els.forEach((e,k)=>e.classList.toggle('on',k===i))))return;nextBtn();
+}
+async function after(ms){const id=run;await sleep(ms);if(id===run)go_()}
+function go_(){if(step())star();else({kulak:nextEar,yanki:nextEcho})[G.g]()}
+const nextBtn=()=>{$('gf').innerHTML='<button class="main" data-a="gnext">Sonraki</button>'};
+
+/* Mikrofon: burada kayıt yok, sadece perde okunuyor */
+async function openMic(){
+  if(gm)return true;
+  try{session('play-and-record');const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const an=ac.createAnalyser(),src=ac.createMediaStreamSource(st);an.fftSize=2048;src.connect(an);gm={st,an,src,buf:new Float32Array(2048)};unlock();return true}
+  catch{session('playback');return false}
+}
+function closeMic(){if(!gm)return;gm.st.getTracks().forEach(t=>t.stop());gm.src.disconnect();gm=null;session('playback')}
+function pitch(b,sr){ // normalize edilmiş otokorelasyon
+  const lo=Math.floor(sr/1500),hi=Math.min(Math.ceil(sr/70),1000),W=b.length-hi-1;let e=0;for(let i=0;i<W;i++)e+=b[i]*b[i];
+  if(Math.sqrt(e/W)<.006)return null;
+  const c=[];let mx=0,e2=0;for(let i=lo;i<lo+W;i++)e2+=b[i]*b[i];
+  for(let L=lo;L<=hi;L++){let s=0;for(let i=0;i<W;i++)s+=b[i]*b[i+L];const v=2*s/(e+e2);c.push(v);e2+=b[L+W]**2-b[L]**2}
+  let k=0;while(k<c.length&&c[k]>0)k++; // sıfır gecikmenin tepesini geç
+  if(k>=c.length)k=0;for(let i=k;i<c.length;i++)mx=Math.max(mx,c[i]);if(mx<.8)return null;
+  for(let i=Math.max(1,k);i<c.length-1;i++)if(c[i]>mx*.9&&c[i]>=c[i-1]&&c[i]>=c[i+1]){const d=(c[i-1]-c[i+1])/(2*(c[i-1]-2*c[i]+c[i+1])||1);return 69+12*Math.log2(sr/(lo+i+d)/440)}
+  return null}
+const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+function listenPitch(cb){const id=run;const f=()=>{if(id!==run)return;if(!gm){cb(null,1);return}gm.an.getFloatTimeDomainData(gm.buf);if(cb(pitch(gm.buf,ac.sampleRate))!==false)setTimeout(f,33)};f()}
+
+/* Yankı */
+async function startEcho(){
+  G.deaf=false;ls.set('back',Date.now());ls.set('backTab','gym');
+  if(gym.base==null)return go('ybase');
+  go('ywait');const g=G;if(await openMic()){if(G===g&&screen==='ywait')nextEcho();else closeMic()}else if(G===g&&screen==='ywait')go('ynomic');
+}
+async function calibrate(){
+  if(G.cal)return;G.cal=1;unlock();const g=G,ok=await openMic();g.cal=0;if(G!==g||screen!=='ybase')return closeMic();if(!ok)return go('ynomic');
+  $('gf').innerHTML='<p class="small">Mikrofon açık. Kaydedilmiyor.</p>';tell('Seni dinliyorum.');const a=[];
+  listenPitch((p,off)=>{if(off){go('ybase');return false}if(p!=null)a.push(p);$('arc').style.strokeDashoffset=100-Math.min(100,a.length/35*100);
+    if(a.length>=35){gym.base=Math.max(43,Math.min(70,Math.round(median(a))));saveGym();nextEcho();return false}});
+}
+function nextEcho(){
+  const l=G.l=lvl('yanki'),name=scaleFor(l.sc||'major',l.sp),sc=SC[name],root=(gym.base??57)-2;vo=pick(VOICE.slice(0,3));
+  G.notes=tune(l.n,l.sp,l.n>5?4:3,name).map(k=>sc[k]+root);G.air=l.n>2&&SCN[name]||'';G.rh=pick(RHY[l.n]);G.d=l.n>5?.5:.6;G.lit=new Set();G.again=0;G.phase='play';go('yanki');hearEcho();
+}
+async function hearEcho(){
+  G.phase='play';G.lit=new Set();$('gf').innerHTML='';paint([]);tell(G.air?`Dinle. ${G.air}.`:'Dinle.');
+  const bl=[...app.querySelectorAll('.nb')];
+  if(!await seq(G.notes,G.d,i=>bl.forEach((e,k)=>e.classList.toggle('on',k===i)),G.rh))return;
+  if(!G.deaf&&!gm&&!await openMic())G.deaf=true;
+  if(G.deaf){tell('Şimdi sen söyle.');$('gf').innerHTML='<button class="main" data-a="sang">Söyledim</button>';return}
+  sing();
+}
+function sing(){
+  G.phase='sing';tell('Şimdi sen.');$('gf').innerHTML='<button class="main" data-a="ystop">Bitti</button><p class="small">Mikrofon açık. Kaydedilmiyor.</p>';
+  const T=G.rh.reduce((a,x)=>a+x*G.d+.07,0),line=[],first=[];let t0=0,last=0,shift=null,at=0,c=[0,0];
+  G.end=()=>{if(G.phase!=='sing')return;G.phase='end';run++;const voice=line.filter(Boolean).length>=6;if(voice)G.real++;const all=G.lit.size===G.notes.length;
+    if(all){if(!G.again)grade(1,(gym.lv.yanki||0)>3?2:1);tell('Üstüne oturdu.');return after(1100)}
+    if(G.again)grade(0);tell(G.lit.size?'Işık alan yerler tuttu.':voice?'Sesini duydum, ezgi başka yerdeydi.':'Bu sefer ses duymadım.');
+    $('gf').innerHTML=G.again?'<button class="main" data-a="gnext">Sonraki</button>':'<button class="main" data-a="yagain">Bir daha duy</button><button class="q" data-a="gnext">Sonrakine geç</button>'};
+  listenPitch((p,off)=>{
+    if(off||G.phase!=='sing'){G.end();return false}
+    const now=performance.now()/1000;
+    if(p!=null){
+      if(!t0)t0=now;last=now;
+      if(shift===null){first.push(p);if(first.length>=5)shift=-12*Math.round((median(first)-G.notes[0])/12)}
+      if(shift!==null){p+=shift;line.push([now-t0,p]);
+        for(const k of[0,1]){const n=G.notes[at+k];if(n!==undefined&&Math.abs(p-n)<.75)c[k]++;}
+        const k=c[0]>=5?0:c[1]>=7?1:-1;
+        if(k>=0){G.lit.add(at+k);app.querySelectorAll('.nb')[at+k]?.classList.add('lit');at+=k+1;c=[0,0]}
+        paint(line,Math.max(T*1.03,now-t0))}
+    }else if(line.length)line.push(null);
+    if(G.lit.size===G.notes.length||t0&&(now-last>1.4&&now-t0>T*.6||now-t0>T*2+1.5)){G.end();return false}
+  });
+}
+const yOf=m=>{const a=Math.min(...G.notes)-3,b=Math.max(...G.notes)+3;return 244-(Math.max(a,Math.min(b,m))-a)/(b-a)*228};
+function paint(line,w=1){const e=$('sung');if(!e)return;let d='',up=1;for(const p of line){if(!p){up=1;continue}d+=(up?'M':'L')+(p[0]/w*350).toFixed(1)+' '+yOf(p[1]).toFixed(1);up=0}e.setAttribute('d',d||'M0 0')}
+
+/* Kafiye zinciri: sözlük yok, uydurma kelime serbest */
+const RHYME=['pencere tencere dere kere yere bere gecelere denizlere','zaman liman orman duman roman keman harman kahraman pişman tercüman','destan sultan şeytan bostan kaptan vatan fistan','yaprak toprak bayrak ırak çorak merak çırak durak kurak','para manzara yara kara ara mağara makara numara','şehir nehir zehir sihir tehir mahir ahir','balık kalabalık karanlık yalnızlık ayrılık ıslık alışkanlık çılgınlık','pervane divane bahane efsane tane şahane virane meyhane','cesaret hasret gayret ibaret hayret şöhret kudret nefret','oyuncak sıcak kucak ocak bucak sancak salıncak','gece hece bilmece sadece derece böylece öylece','pazar nazar mezar azar yazar gülizar'].map(s=>s.split(' '));
+const SOFT=['Öncekiyle kavga etsin.','Öncekini sakinleştirsin.','Öncekinden daha soğuk olsun.','Öncekinden daha eski olsun.','Bunu bir sır gibi düşün.','Sahnede görünebilecek bir şey olsun.','Öncekiyle hiç ilgisi olmasın.','Öncekinden daha büyük olsun.','Bir insanı anlatsın.'];
+const norm=s=>s.trim().toLocaleLowerCase('tr').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/[^\p{L} ]/gu,'').replace(/ +/g,' ');
+const syl=s=>(s.match(/[aeıioöuü]/g)||[]).length;
+const fam=()=>G.fams[G.l.ab?G.words.length%2:0];
+const left=()=>fam().filter(w=>!G.words.includes(w));
+const prev=()=>G.words.at(G.l.ab?-2:-1);
+function startRhyme(){
+  const l=G.l=lvl('kafiye'),old=gym.fam??-1,ok=RHYME.map((_,i)=>i).filter(i=>i!==old),a=old<0?0:pick(ok),b=pick(ok.filter(i=>i!==a));
+  gym.fam=a;saveGym();G.fams=[RHYME[a],RHYME[b]];const w=i=>gym.stars.kafiye?pick(G.fams[i]):G.fams[i][0];
+  G.words=l.ab?[w(0),w(1)]:[w(0)];G.start=G.words.length;G.total=l.n;G.done=0;G.hints=0;rule();go('kafiye');
+}
+function rule(){
+  const l=G.l;G.syl=0;G.soft='';
+  if(l.syl&&Math.random()<.45){const o=[...new Set(left().map(syl))].filter(n=>n>1);if(o.length)G.syl=pick(o)}
+  if(!G.syl&&l.soft&&Math.random()<.75)G.soft=pick(SOFT.filter(s=>s!==G.lastSoft));G.lastSoft=G.soft;
+}
+function addWord(raw,gift){
+  const w=norm(raw),e=prev().slice(-G.l.e);if(!w)return $('word').focus();
+  if(!gift){if(G.words.includes(w))return tell('Bu zaten zincirde. Başka bir tane?');
+    if(!w.endsWith(e)||w.length<=e.length)return tell(`Sonu “${e}” olsun.`);
+    if(G.syl&&syl(w)!==G.syl)return tell(`Bu halka ${G.syl} heceli.`)}
+  G.words.push(w);G.done++;if(!gift)G.real++;
+  if(G.done>=G.total){if(G.hints<3)grade(1);leave();cur={card:-1,title:`${G.words[0]}, ${w}`,spark:null,swapped:true,nudge:null,draft:''};return go('line')}
+  rule();go('kafiye');$('word').focus();
+}
+
+Object.assign(V,{
+gym:()=>`<div class="top"><h1 tabindex="-1" style="font-size:28px;margin-left:12px">Jimnastik</h1></div>${sky()}
+<ul style="margin:14px 0 20px">${Object.entries(GAMES).map(([g,o])=>`<li><button class="row" data-a="play" data-g="${g}" style="background:var(--${o.c})"><span><b>${o.n}</b><small>${gym.best[g]?mile(g,gym.best[g]-1):o.d}</small></span><small class="where">${o.w.replace(', ',',<br>')}</small></button></li>`).join('')}</ul>${tabs('gym')}`,
+star(){const f=figsOf(G.g),o=GAMES[G.g],whole=!f.n&&f.full.length,p=whole?f.full.at(-1):f.now,n=whole?99:f.n;
+return (whole?confetti():'')+`<div class="mid"><h1 tabindex="-1">${whole?`${p[0]} tamamlandı.`:gym.stars[G.g]>1?'Bir yıldız daha.':'İlk yıldızın.'}</h1><p class="cheer">${G.msg}${G.kept?' Satırın da kavanozda.':''}</p><svg viewBox="-20 -20 140 140" style="width:min(88%,330px)" aria-hidden="true"><rect x="-20" y="-20" width="140" height="140" rx="20" fill="#260518"/>${figure(p[1],Math.min(n,p[1].length),`var(--${o.c})`,6,1)}</svg></div><div class="foot"><button class="main" data-a="gym">Tamam</button><button class="q" data-a="play" data-g="${G.g}">Bir tur daha</button></div>`},
+kulak(){const l=G.l;return gtop()+`<div class="mid"><h1 tabindex="-1" style="font-size:28px">${l.m?'Ezgiyi geri çal':'Hangisi en ince?'}</h1><p id="msg" class="q" role="status">Dinle.</p>${l.m?`<div class="pads">${G.pads.map((_,i)=>`<button data-a="ear" data-n="${i}" aria-label="${i+1}. ses" style="height:${38+i*62/(G.pads.length-1)}%"></button>`).join('')}</div>`:`<div id="ears">${G.tones.map((_,i)=>`<button data-a="ear" data-n="${i}" aria-label="${i+1}. ses"></button>`).join('')}</div>`}</div><div class="foot" id="gf" style="min-height:70px"><button class="q" data-a="reear">Tekrar çal</button></div>`},
+ybase:()=>`${top_('gymOut')}<div class="mid"><h1 tabindex="-1" style="font-size:30px">Rahat bir “aaa” söyle.</h1><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#340a22"/><circle id="arc" cx="100" cy="100" r="92" pathLength="100" fill="none" stroke="var(--karakter)" stroke-width="6" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/><g transform="translate(100 104) scale(1.6)">${flame('var(--lemon)',1)}</g></svg></div><p id="msg" class="q" role="status">Ezgileri senin sesine göre kuracağım.</p></div><div class="foot" id="gf"><button class="main" data-a="cal">Hazırım</button></div>`,
+ywait:()=>`${top_('gymOut')}<div class="mid"><h1 tabindex="-1" style="font-size:28px">Mikrofonu açıyorum.</h1></div>`,
+ynomic:()=>`${top_('gymOut')}<div class="mid"><h1 tabindex="-1" style="font-size:28px">Mikrofon burada açılmadı.</h1><p class="q">Telefon sorarsa izin ver. Sormuyorsa Ayarlar’dan bu sayfanın mikrofon iznini aç. İstersen çizgi olmadan da oynayabilirsin: dinle, geri söyle.</p></div><div class="foot"><button class="main" data-a="deaf">Çizgisiz oyna</button><button class="q" data-a="play" data-g="yanki">Mikrofonu dene</button></div>`,
+yanki(){const W=350/G.rh.reduce((a,x)=>a+x,0);let X=0;const xs=G.rh.map(x=>{const a=X;X+=x*W;return [a,x*W]});return gtop()+`<div class="mid"><h1 tabindex="-1" style="font-size:28px">Duy, geri söyle</h1><p id="msg" class="q" role="status">Dinle.</p><svg viewBox="0 0 350 260" aria-hidden="true"><rect width="350" height="260" rx="28" fill="#260518"/>${G.notes.map((m,i)=>`<rect class="nb${G.l.blind?' blind':''}" x="${xs[i][0]+4}" y="${yOf(m)-9}" width="${xs[i][1]-8}" height="18" rx="9"/>`).join('')}<path id="sung" d="M0 0" fill="none" stroke="var(--lemon)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="foot" id="gf" style="min-height:124px"></div>`},
+kafiye(){const p=prev(),e=G.l.e,last=G.words.slice(0,-1);return gtop()+`<p class="q trail">${G.words.map(esc).join(' · ')}</p><section class="card rh" style="background:var(--soz)"><span class="kind">Bununla kafiyeli bir kelime</span><h1 class="p" tabindex="-1">${esc(p.slice(0,-e))}<u>${esc(p.slice(-e))}</u></h1><p class="s">${G.syl?`Bu halka ${G.syl} heceli olsun.`:G.soft||'Aklına ilk gelen. Uydurma da olur.'}</p></section>
+<form id="rf"><input id="word" aria-label="Kelime" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="…${esc(p.slice(-e))}"><button class="add">Ekle</button></form><p id="msg" class="q" role="status" style="min-height:26px;margin-top:10px"></p>${left().length?'<button class="q" data-a="gift" style="align-self:center">Bir kelime ver</button>':''}`},
+line:()=>`<div class="top"><span></span></div><h1 class="p" tabindex="-1" style="font-size:27px">İkisini tek satırda buluştur.</h1><p class="q trail" style="margin:12px 0 16px">${G.words.map(esc).join(' · ')}</p><textarea id="txt" aria-label="Satır" placeholder="Yarım cümle de olur"></textarea><div class="foot"><button class="main" data-a="saveLine">Kavanoza at</button><button class="q" data-a="skipLine">Satırsız bitir</button></div>`
+});
+Object.assign(A,{
+gym(){hush();leave();cur=null;ls.set('cur',null);ls.set('back',0);go('gym')},play:b=>begin(b.dataset.g),
+gymOut(){ls.set('back',0);if(G.done)star();else A.gym()},gnext(){run++;go_()},ear:tapEar,
+reear(b){if(G.wait||!G.re)return;unlock();if(!--G.re)b.style.visibility='hidden';hearEar()},
+cal:calibrate,deaf(){unlock();G.deaf=true;nextEcho()},yagain(){unlock();G.again=1;app.querySelectorAll('.nb').forEach(e=>e.classList.remove('lit'));hearEcho()},ystop:()=>G.end(),
+sang(){run++;G.real++;go_()},
+gift(){const o=left().filter(w=>!G.syl||syl(w)===G.syl);G.hints++;addWord(pick(o.length?o:left()),1)},
+async saveLine(){const t=$('txt').value.trim();if(!t)return $('txt').focus();if(hasWords(t))G.real++;G.kept=1;await store({kind:'text',text:t},()=>star())},
+skipLine(){cur=null;ls.set('cur',null);star()}
+});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='rf')addWord($('word').value)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)closeMic()});
+
+/* ---------- Tebrikler: yalnızca gerçekten bir şey bırakıldıysa ---------- */
+const hasWords=t=>/\p{L}{2}/u.test(t||'');
+/* Ses var mı? Çerçeveler [şiddet, perde]. true: duyuldu, false: duyulmadı, null: anlaşılamadı (o zaman övgü de yok) */
+function heardOf(fr,hop){
+  if(!fr.length||fr.every(f=>f[0]===0))return {ok:null,any:1};
+  const q=fr.map(f=>f[0]).sort((a,b)=>a-b),at=(a,k)=>a[Math.floor((a.length-1)*k)],vo=fr.filter(f=>f[1]!=null),ps=vo.map(f=>f[1]).sort((a,b)=>a-b);
+  const loud=fr.filter(f=>f[0]>.006&&f[0]>at(q,.15)*3).length*hop;let voiced=vo.length*hop;
+  if(ps.length&&fr.length*hop>2&&at(ps,.75)-at(ps,.25)<.15&&at(q,.9)<at(q,.1)*1.5)voiced=0; // buzdolabı, vantilatör gibi düz uğultu
+  return {ok:loud>=.5||voiced>=.4,any:q.at(-1)}}
+const frame=(b,sr)=>{let e=0;for(const x of b)e+=x*x;return [Math.sqrt(e/b.length),pitch(b,sr)]};
+function heardPcm(i16,sr){const fr=[],b=new Float32Array(2048);for(let p=0;p+2048<=i16.length;p+=Math.round(sr*.1)){for(let i=0;i<2048;i++)b[i]=i16[p+i]/32768;fr.push(frame(b,sr))}return heardOf(fr,.1)}
+const SAY={
+ses:['Az önce yoktu, şimdi var.','Beklemedin, söyledin. İş böyle yürüyor.','İlham geç kaldı, sen başladın.','Boş sayfa bu turu kaybetti.','Başladın. Gerisi malzeme.','Bunu bu sesle kaydedecek tek kişi sendin.','Kafandaydı, artık kayıtta.','Provasız, doğrudan. Cesaret işi.','Ses çıktı, konu kapandı.','Bir fikir daha uçup gitmekten kurtuldu.'],
+yazi:['Cümle kuruldu, artık kaçamaz.','Az önce yoktu, şimdi var.','İlham geç kaldı, sen yazdın.','Kafandaydı, artık kelimede.','Boş sayfa bu turu kaybetti.','Bunu cebine koy, bir şarkıda lazım olur.','Yazdın. Gerisi malzeme.','Bir fikir daha uçup gitmekten kurtuldu.'],
+ek:['Dönüp üstüne koydun. Şarkı böyle uzuyor.','Eski fikir artık yalnız değil.','Parça büyüdü, eli değen sensin.','Geri dönmek başlamaktan zordur. Döndün.','Bir katman daha. Bina yükseliyor.','Yarım duran şey yerinden oynadı.'],
+kulak:['Kulağını çalıştırdın, şarkıcının yarısı kulaktır.','Dinlemek de icraya dahil. Bu tur cepte.','Sesin gideceği yeri önce kulak bilir.','Metroda herkes ekrana baktı, sen ses ayıkladın.','Kulak antrenmanı bitti, dünya biraz daha akortsuz gelebilir.'],
+yanki:['Duydun, geri verdin. İşin özü bu.','Ses yolunu buluyor, sen de yürüyorsun.','Bugün o notalara bir de sen uğradın.','Ezgi senden de geçti artık.','Dinleyip söylemek başlı başına ustalık işi. Çalıştın.'],
+kafiye:['Dil ısındı, kelimeler sıraya girdi.','Kafiyenin peşine düştün, iz bıraktın.','Zincir senin elinden geçti.','Kelimeleri yerinden oynattın. Şarkı sözü tam olarak bu.','Sözlük bir köşede somurtuyor.'],
+sahne:['Birini var ettin. Şimdi onun derdi var, senin şarkın.','Sahne kuruldu, artık söyleyecek biri var.','Karakter kapıda, repliğini bekliyor.','Kim olduğu belli. Şarkının yarısı budur.'],
+nakarat:['Şarkının omurgası yazıldı.','Bir cümle buldun, bütün şarkı ona yaslanacak.','Nakarat var. Artık bu bir şarkı.','O kişi sonunda konuştu.'],
+ezgi:['Söz ayağa kalktı, artık ezgisi var.','Enstrüman beklemedin, sesinle besteledin.','Ezgi senden çıktı. Buna beste denir.','Cümle yürüyordu, şimdi söylüyor.'],
+kita:['Hikâyenin içi doldu.','Nakaratın artık yaslanacağı bir kıtası var.','Ayrıntı verdin, sahne gerçek oldu.','Kıta yazıldı. Çoğu şarkı burada bırakılır, sen geçtin.'],
+sarki:['Bir sahneyle başladın, elinde bir şarkı var.','Başı var, nakaratı var, sonu var. Bu bir şarkı.','Bunu sıfırdan sen kurdun.','Dünyada bir şarkı fazla. Sebebi sensin.','Taslak dediğin budur: çalan, dinlenen, senin olan.'],
+serbest:['Kulis çaycısı bir çay daha koydu.','Işıkçı spotu sana çevirdi.','Martılar konuyu aralarında görüşüyor.','Bir yerlerde bir metronom kıskandı.','Dolaptaki pullu ceket haberi aldı.','Suflör kahve molasına çıktı.','Bir yerde bir piyano kapağını araladı.','Afişçi adını sormaya başladı.']};
+function say(k){const old=ls.get('said',[]),pool=Math.random()<.22?SAY.serbest:SAY[k],o=pool.filter(t=>!old.includes(t)),t=pick(o.length?o:pool);ls.set('said',[...old,t].slice(-14));return t}
+const confetti=()=>`<div class="conf" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37+5)%100}%;animation-delay:${(i%7)*.13}s;background:var(--${['lemon','karakter','gozlem','soz','duygu'][i%5]})"></i>`).join('')}</div>`;
+let doneMsg='',moveReal=false,moveMsg='',quiet=null,party='';
+const songReal=s=>s.takes.some(t=>t.heard===true)||s.verses.some(v=>v.lines.some(hasWords)||v.take?.heard===true);
+
+/* ---------- Atölye: beş hamlede bir şarkı ---------- */
+const MOVES=[['Sahne','Kim, nerede, kime ne söyleyemiyor?'],['Nakarat cümlesi','Bu kişinin tek cümlesi.'],['Ezgi','Aynı cümle, üç ayrı söyleyiş.'],['Kıta','Küçük sorular, her cevap bir satır.'],['Birleştir','Parçalar sırayla çalsın.']];
+const SLOTS=[
+{k:'who',q:'Kim bu?',ph:'ya da sen yaz: bir balerin',o:['Emekli bir sihirbaz','Gece bekçisi','Provaya geç kalan bir oyuncu','Kostümcü','Çok ünlü bir taklitçi','Vapurda çay satan biri','Işıkçı','Bir falcı','Düğünden kaçan biri','Suflör','Eski bir radyo sunucusu','Hiç kaybetmemiş bir kumarbaz','Yeni taşınan komşu','Bir deniz feneri bekçisi']},
+{k:'where',q:'Nerede?',ph:'ya da sen yaz: bir asansörde',o:['son vapurda','boş bir sahnede','bir düğün salonunun mutfağında','gece otobüsünde','kuliste, aynanın önünde','yağmurda bir durakta','kapanmak üzere bir pastanede','bir çatıda','bozulan bir dönme dolapta','eski bir plakçıda','havaalanında, yanlış kapıda','bir berber koltuğunda','kalabalık bir pazarda','perde açılmadan önce']},
+{k:'cant',q:'Kime ne söyleyemiyor?',ph:'ya da sen yaz: ustasına “hazırım” diyemiyor',o:['kardeşine “özledim” diyemiyor','eski aşkına “seni tanıdım” diyemiyor','annesine “gidiyorum” diyemiyor','seyirciye “bu gerçek” diyemiyor','en yakın arkadaşına “haklıydın” diyemiyor','ustasına “artık senden iyiyim” diyemiyor','karşı koltuktakine “kal” diyemiyor','rakibine “sana hayranım” diyemiyor','aynadakine “hadi” diyemiyor','komşusuna “şarkı söyleyen bendim” diyemiyor','sevdiğine “önce ben gördüm” diyemiyor','babasına “sana benziyorum” diyemiyor']}];
+const ASK=['Etrafta ilk ne görüyor?','Az önce ne oldu?','Elleri ne yapıyor?','Hangi sesi duyuyor?','Cebinde ne var?','Karşısındaki ne giymiş?','Birazdan ne olacak?','Neyi saklıyor?','Saat kaç, dışarısı nasıl?','Kimse bakmasa ne yapardı?','Aklına hangi eski gün geldi?','Kapı açılsa ilk adımı nereye olur?'];
+const OPEN=['Keşke','Sana söylemedim ama','Bir gün','Ne olur'];
+const HOWS=['Konuşur gibi söyle, ezgi arkadan gelsin.','Bu sefer kelimeleri uzat.','Fısıltıyla başla, büyüyerek bitir.'];
+const TWIST={hook:['Nakaratta “ben” yok.','Nakarat en çok dört kelime.','Nakarat bir soru olsun.','Duygunun adını söyleme, göster.','Nakaratta bir renk geçsin.'],verse:['Kıta tek nefeslik.','Her satırda bir eşya olsun.','Kıtada “ama” yok.','Her satır bir öncekinden kısa.','Satırlar aynı sesle bitsin.']};
+/* Akorlar: ana sese göre yarım ses olarak */
+const MOOD={
+huzun:{n:'Hüzünlü',d:'Yavaş, içine doğru',c:'gozlem',s:2.9,ch:[[0,3,7],[0,3,8],[-2,3,7],[-2,2,5]],b:[0,-4,3,-2]},
+umut:{n:'Umutlu',d:'Açılan bir perde gibi',c:'ses',s:2.4,ch:[[0,4,7],[-1,2,7],[0,4,9],[0,5,9]],b:[0,-5,-3,5]},
+gergin:{n:'Gergin',d:'Bir şey olacak gibi',c:'karakter',s:2.1,ch:[[0,3,7],[1,5,8],[0,5,8],[-1,2,7]],b:[0,1,5,-5]},
+vals:{n:'Vals',d:'Döne döne, biraz sarhoş',c:'duygu',s:2.1,ch:[[0,3,7],[0,5,8],[-1,2,7],[0,3,7]],b:[0,5,-5,0],bs:[[0,.22]],pl:[[1/3,0,0,.07],[1/3,1,0,.06],[1/3,2,0,.06],[2/3,0,0,.07],[2/3,1,0,.06],[2/3,2,0,.06],[0,2,1,.04],[5/6,1,1,.03]]},
+kabare:{n:'Kabare',d:'Göz kırpan, sivri dilli',c:'soz',s:2,ch:[[0,3,7],[0,3,7],[-1,2,5],[-1,2,5]],b:[0,-5,-5,2],bs:[[0,.24],[.5,.2,-5]],pl:[[.25,0,0,.09],[.25,1,0,.08],[.25,2,0,.08],[.75,0,0,.09],[.75,1,0,.08],[.75,2,0,.08],[.875,2,1,.04]]},
+yol:{n:'Yolda',d:'Camdan bakarken, ileri',c:'gozlem',s:2,ch:[[0,4,7],[0,4,9],[0,5,9],[-1,2,7]],b:[0,-3,5,-5],bs:[[0,.2],[.25,.13],[.5,.17],[.75,.13]],pl:[0,1,2,3,4,5,6,7].map(e=>[e/8,[0,2,1,2,0,2,1,2][e],1,e%4?.035:.055])},
+gece:{n:'Gece yarısı',d:'Kulüp kapanırken',c:'not',s:2.7,ch:[[2,5,9,12],[2,5,7,11],[0,4,7,11],[0,4,7,9]],b:[2,-5,0,-3],bs:[[0,.2],[.5,.14],[.83,.1]],pl:[[.17,3,1,.035],[.5,2,1,.045],[.67,1,1,.035]]},
+ninni:{n:'Ninni',d:'Neredeyse fısıltı',c:'duygu',s:3.2,ch:[[0,4,7],[-1,4,7],[0,5,9],[0,5,8]],b:[0,4,-7,-7],bs:[[0,.17]],pl:[0,1,2,3,4,5].map(e=>[e/6,[0,1,2,1,2,1][e],1,e%3?.035:.05])},
+hicaz:{n:'Hicaz',d:'Eski bir gazino gecesi',c:'karakter',s:2.5,ch:[[0,4,7],[1,5,8],[0,5,8],[0,4,7]],b:[0,1,5,0],bs:[[0,.22],[.375,.13],[.5,.17],[.75,.13]],pl:[[0,0,1,.05],[.125,1,1,.035],[.25,2,1,.04],[.5,2,1,.045],[.625,1,1,.035],[.75,0,1,.035]]},
+aksak:{n:'Aksak',d:'Dokuz sekizlik, yerinde durmaz',c:'ses',s:2.25,ch:[[0,3,7],[-2,2,5],[-4,0,3],[-2,2,5]],b:[0,-2,-4,-2],bs:[[0,.22],[2/9,.15],[4/9,.15],[6/9,.2]],pl:[[0,0,1,.055],[1/9,2,1,.03],[2/9,1,1,.045],[3/9,2,1,.03],[4/9,1,1,.045],[5/9,2,1,.03],[6/9,0,1,.055],[7/9,1,1,.035],[8/9,2,1,.035]]},
+sahil:{n:'Sahil',d:'Açık, acelesi yok',c:'gozlem',s:2.8,ch:[[0,2,7],[-1,2,7],[0,5,7],[0,5,9]],b:[0,-5,5,-7],bs:[[0,.18],[.5,.1]],pl:[[0,0,1,.045],[.1875,1,1,.04],[.375,2,1,.045],[.625,1,1,.035],[.8125,2,1,.03]]},
+finale:{n:'Final sahnesi',d:'Bütün ışıklar açık',c:'soz',s:2.6,ch:[[0,3,8],[-2,3,7],[-2,2,5],[0,3,7]],b:[-4,3,-2,0],bs:[[0,.24],[.25,.12],[.5,.2],[.75,.14]],pl:[0,1,2,3,4,5,6,7].map(e=>[e/8,[0,1,2,1,2,1,2,2][e],1+(e>5?1:0),e>5?.025:.05])}};
+const DECK=[['huzun','umut','gergin'],['vals','kabare','yol'],['gece','ninni','hicaz'],['aksak','sahil','finale']];
+
+const fileSaver={async save({filename,data}){
+  const f=new File([data],filename,{type:data.type||'application/octet-stream'});
+  if(/iPhone|iPad|Android/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]})){
+    try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')throw {code:'declined'};
+      // hazırlık uzun sürerse iPhone yeni bir dokunuş ister
+      await new Promise((ok,no)=>{const b=document.createElement('button');b.className='main';b.textContent='Dosya hazır, kaydet';b.style.cssText='position:fixed;left:20px;right:20px;width:auto;bottom:calc(24px + env(safe-area-inset-bottom));z-index:6';b.onclick=()=>{b.remove();navigator.share({files:[f]}).then(ok,()=>no({code:'declined'}))};document.body.append(b)});return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
+let deck=0,songs=[],sdb=null,song=null,take=null,demo=null,dl=null;
+const openSongs=()=>new Promise((ok,no)=>{const r=indexedDB.open('kivilcim-atolye',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const stx=(mode,fn)=>new Promise((ok,no)=>{const t=sdb.transaction('songs',mode),r=fn(t.objectStore('songs'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+let sKept=true;
+const putSong=async(s=song)=>{demo=null;try{await stx('readwrite',o=>o.put(s))}catch{sKept=false}};
+const now_=()=>songs.find(s=>s.id===ls.get('song',null))||null;
+const some=(a,n)=>{a=[...a];const o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);return o};
+const verse=()=>song.verses.at(-1);
+const draftNo=s=>s.verses.length;
+const sceneOf=s=>['who','where','cant'].map(k=>s.scene[k]).filter(Boolean).join(', ');
+const nameOf=s=>s.hook||s.scene.who||'Yeni şarkı';
+const newVerse=()=>{const used=song.verses.flatMap(v=>v.qs);song.verses.push({qs:some(ASK.map((_,i)=>i).filter(i=>!used.includes(i)),4),i:0,lines:[],take:null,twist:songs.filter(s=>s.step>4).length?pick(TWIST.verse):''})};
+/* Kavanozdan malzeme: yazılmış kısa satırlar */
+const fromJar=(n=2)=>some(sparks.flatMap(s=>s.parts).filter(p=>p.kind==='text'&&p.text.length<90&&!p.text.includes('\n')).map(p=>p.text),n);
+const draftKey=()=>`${song.id}.${song.step}.${song.step===0?Object.keys(song.scene).length:song.step===3?song.verses.length+'.'+verse().i:0}`;
+const aDraft=()=>{const d=ls.get('adraft',null);return d&&d[0]===draftKey()?d[1]:''};
+
+function atolye(){quiet=null;hush();stopTake();stopBed();leave();cur=null;ls.set('cur',null);ls.set('back',0);song=now_();go('atolye')}
+function openMove(){
+  hush();unlock();
+  if(!song){song={id:'a'+Date.now(),at:Date.now(),step:0,scene:{},hook:'',mood:null,key:57,takes:[],verses:[]};songs.push(song);ls.set('song',song.id);putSong()}
+  if(song.step===2&&song.mood===null){deck=songs.filter(x=>x.mood).length%DECK.length;return go('amood')}
+  if(song.step===2)return go('asing');
+  if(song.step===3){if(!song.verses.length)newVerse();return go(verse().i<4?'averse':'asing')}
+  go(['ascene','ahook',,,'amerge','asong'][song.step]);
+}
+function moved(){
+  quiet=null;const st=song.step,v=st===3?verse():null;
+  moveReal=st===0||st===1&&hasWords(song.hook)&&!OPEN.includes(song.hook.replace(/[….]+$/,'').trim())||st===2&&song.takes.some(t=>t.heard===true)||st===3&&(v.lines.some(hasWords)||v.take?.heard===true);
+  moveMsg=moveReal?say(['sahne','nakarat','ezgi','kita'][st]):'';
+  if(st===3&&song.verses.length>1&&!v.lines.length&&!v.take){song.verses.pop();song.step=5;ls.set('song',null);putSong();showSong();return toast('Kıta boş kaldı, şarkı aynı.')}
+  song.step++;putSong();go('amoved')}
+const chips=(a,act)=>a.length?`<div class="chips">${a.map(t=>`<button data-a="${act}">${esc(t)}</button>`).join('')}</div>`:'';
+const moreHook=()=>{song.twist=songs.some(s=>s.step>4)?pick(TWIST.hook):''};
+function setSlot(t){t=t.trim();if(!t)return $('a-in').focus();const k=SLOTS[Object.keys(song.scene).length].k;song.scene[k]=t;if(k==='cant'){moreHook();return moved()}putSong();go('ascene')}
+function addLine(t){const v=verse();if(t)v.lines.push(t);v.i++;if(v.i>3&&!v.lines.length){v.i=4}putSong();if(v.i>3)go('asing');else{go('averse');$('a-in').focus()}}
+
+/* Altyapı: yumuşak akor, bas ve damlayan notalar. Hem canlı hem demo için aynı kod */
+function bed(cx,out,s,t0,n,from=0,o={}){
+  const M=MOOD[s.mood],d=M.s;
+  const v=(m,t,len,g,type,a=.02)=>{const os=cx.createOscillator(),gn=cx.createGain();os.type=type;os.frequency.value=hz(m);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(g,t+a);gn.gain.setTargetAtTime(0,t+Math.max(a,len*.7),len*.16);os.connect(gn);gn.connect(out);os.start(t);os.stop(t+len*1.5)};
+  for(let i=0;i<n;i++){const k=(i+from)%4,t=t0+i*d,c=M.ch[k],k0=s.key;
+    c.forEach(x=>v(k0+x,t,d,M.pl?.17/c.length:.075,'triangle',.28));
+    if(M.pl){
+      M.bs.forEach(([p,g,x=0],j)=>{const q=(M.bs[j+1]?.[0]??1)-p;v(k0-12+M.b[k]+x,t+p*d,d*q*.9,g,'sine');v(k0+M.b[k]+x,t+p*d,d*q*.7,g*.25,'triangle')});
+      if(!o.still)M.pl.forEach(([p,x,oc,g])=>v(k0+12*oc+c[x%c.length],t+p*d,d*(oc?.28:.13),g,oc?'sine':'triangle',.008));
+      continue}
+    v(k0-12+M.b[k],t,d*.55,.2,'sine');v(k0-12+M.b[k],t+d/2,d*.5,.12,'sine');v(k0+M.b[k],t,d*.5,.05,'triangle');
+    if(!o.still)for(let e=0;e<8;e++){const x=s.mood==='gergin'?(e%2?c[0]:c[2]):s.mood==='umut'?c[[0,1,2,1,2,1,2,1][e]]:c[[0,2,1,2][e%4]];if(s.mood==='huzun'&&e%2)continue;v(k0+12+x,t+e*d/8,d*.3,e?.035:.05,'sine',.008)}
+  }
+}
+let live=null;
+function stopBed(){if(!live)return;const g=live;live=null;try{g.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>g.disconnect(),400)}catch{}}
+function startBed(t0,n,from,vol=.8){stopBed();live=ac.createGain();live.gain.value=vol;live.connect(ac.destination);bed(ac,live,song,t0,n,from)}
+
+/* Söyleyiş: ses, altyapıyla aynı saate göre ham olarak alınır */
+async function takeOn(wet){
+  if(take||takeOn.busy)return;quiet=null;takeOn.busy=true;hush();unlock();ls.set('back',Date.now());ls.set('backTab','atolye');
+  const sg=song;let st;
+  try{session('play-and-record');st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch{takeOn.busy=false;session('playback');if(song===sg&&screen==='asing')go('anomic');return}
+  takeOn.busy=false;
+  if(song!==sg||screen!=='asing'){st.getTracks().forEach(t=>t.stop());return}
+  try{await ac.resume()}catch{}
+  const d=MOOD[song.mood].s,loops=song.step===3?3:2,src=ac.createMediaStreamSource(st),pr=ac.createScriptProcessor(4096,1,1),bits=[];
+  const T0=ac.currentTime+.3+d,tk=take={st,src,pr,bits,first:null,T0,wet,d,loops,sr:ac.sampleRate};let v=0;
+  pr.onaudioprocess=e=>{const b=e.inputBuffer.getChannelData(0);if(tk.first===null)tk.first=ac.currentTime-b.length/ac.sampleRate;bits.push(new Float32Array(b));
+    let m=0;for(const x of b)m=Math.max(m,Math.abs(x));v=v*.5+Math.min(1,m*2.5)*.5;const g=$('voice');if(g)g.style.transform=`scale(${1+v*.28})`};
+  src.connect(pr);pr.connect(ac.destination);st.getTracks()[0].onended=()=>stopTake(1);
+  go('atake');startBed(T0-d,loops*4+1,3,wet?1:.8);
+  tk.tick=setInterval(()=>{const t=ac.currentTime-T0;$('arc')&&($('arc').style.strokeDashoffset=100-Math.max(0,Math.min(100,t/(d*4*loops)*100)));
+    if(t>0)tell('Söyle. Nerede bırakırsan orada kalır.');if(t>=d*4*loops)stopTake(1)},120);
+}
+function stopTake(save){
+  const t=take;if(!t)return;take=null;clearInterval(t.tick);const end=ac.currentTime;
+  t.pr.onaudioprocess=null;t.src.disconnect();t.pr.disconnect();t.st.getTracks().forEach(x=>{x.onended=null;x.stop()});stopBed();session('playback');ls.set('back',0);
+  if(!save)return;
+  const len=t.bits.reduce((a,b)=>a+b.length,0),lat=(ac.outputLatency||.02)+(ac.baseLatency||.01),zero=Math.round((t.T0+lat-(t.first??end))*t.sr),cut=Math.max(0,zero-Math.round(1.2*t.sr));
+  if(end-t.T0<.5||len<=zero)return go('asing');
+  const pcm=new Int16Array(len-cut);let p=-cut;for(const b of t.bits)for(let i=0;i<b.length;i++,p++)if(p>=0)pcm[p]=Math.max(-1,Math.min(1,b[i]))*32767;
+  const k={pcm:pcm.buffer,sr:t.sr,pre:(zero-cut)/t.sr,wet:t.wet,loops:Math.max(1,Math.min(t.loops,Math.ceil((end-t.T0-.6)/(t.d*4))))};
+  // Kulaklıksız kayıtta altyapı da duyulur, ses var mı bilinemez: null
+  k.heard=t.wet?null:heardPcm(pcm,t.sr).ok;
+  if(k.heard===false){quiet=k;return go('asing')}
+  addTake(k);
+}
+function addTake(k){quiet=null;if(song.step===3){verse().take=k;return moved()}song.takes.push(k);if(song.takes.length>2)return moved();putSong();go('asing')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopTake(1);stopBed()}});
+
+/* Demo: nakarat, kıta, nakarat... Seçme yok, bütün söyleyişler kullanılır */
+function plan(s){
+  const H=s.takes,o=[],n=s.verses.length,h=i=>({n:'Nakarat',l:[s.hook],t:H.length?H[i%H.length]:null});
+  s.verses.forEach((v,i)=>{o.push(h(i));if(v.lines.length||v.take)o.push({n:'Kıta',l:v.lines,t:v.take})});
+  for(let i=n;i<Math.max(n+1,H.length);i++)o.push(h(i));
+  const d=MOOD[s.mood].s;let t=d*2+.1;for(const x of o){x.loops=x.t?x.t.loops:1;x.at=t;t+=x.loops*4*d}
+  return {o,end:t,d};
+}
+async function render(s){
+  const {o,end,d}=plan(s),sr=44100,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,cx=new O(1,Math.ceil((end+d*1.6)*sr),sr);
+  const out=cx.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=3;out.connect(cx.destination);
+  const back=cx.createGain();back.gain.value=.75;back.connect(out);
+  const rev=cx.createConvolver(),ir=cx.createBuffer(1,sr*1.6,sr),q=ir.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*(1-i/q.length)**3;rev.buffer=ir;const rg=cx.createGain();rg.gain.value=.22;rev.connect(rg);rg.connect(out);
+  bed(cx,back,s,.1,2,2,{still:1});bed(cx,back,s,end,1,0,{still:1});
+  for(const x of o){
+    if(!x.t?.wet)bed(cx,back,s,x.at,x.loops*4);
+    if(!x.t)continue;
+    const i16=new Int16Array(x.t.pcm),b=cx.createBuffer(1,i16.length,x.t.sr),f=b.getChannelData(0);let pk=.02;for(let i=0;i<i16.length;i++){f[i]=i16[i]/32768;pk=Math.max(pk,Math.abs(f[i]))}
+    const u=cx.createBufferSource(),g=cx.createGain(),hp=cx.createBiquadFilter(),st=x.at-x.t.pre,off=Math.max(0,-st),fin=x.at+x.loops*4*d+.5,lv=Math.min(8,.75/pk);u.buffer=b;hp.type='highpass';hp.frequency.value=x.t.wet?35:85;
+    const a=Math.max(0,st);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(lv,a+.08);g.gain.setValueAtTime(lv,fin-.4);g.gain.linearRampToValueAtTime(0,fin);
+    u.connect(hp);hp.connect(g);g.connect(out);if(!x.t.wet)g.connect(rev);u.start(a,off);u.stop(fin);
+  }
+  const r=await cx.startRendering(),z=r.getChannelData(0);let pk=.01;for(const x of z)pk=Math.max(pk,Math.abs(x));
+  const w=new Int16Array(z.length);for(let i=0;i<w.length;i++)w[i]=z[i]/pk*30000;
+  return {id:s.id,pcm:w,o,end,blob:new Blob([wavOf(w.buffer,sr)],{type:'audio/wav'})};
+}
+async function prepare(){
+  const s=song;try{if(demo?.id!==s.id){demo=null;demo=await render(s)}}catch{demo=null}
+  if(song!==s||screen!=='asong')return;
+  const b=$('listen');if(demo){b.disabled=false;b.dataset.t='Dinle';label()}else b.textContent='Demo burada kurulamadı';
+  if(demo){dl??=fileSaver;if(dl&&screen==='asong')$('out')&&($('out').hidden=false)}
+}
+au.addEventListener('timeupdate',()=>{if(on!=='demo'||screen!=='asong'||!demo)return;const t=au.currentTime,k=demo.o.findLastIndex(x=>t>=x.at-.2);app.querySelectorAll('.sec').forEach((e,i)=>e.classList.toggle('on',i===k&&t<demo.end))});
+async function toMp3(d){ // yalnızca dışa aktarırken yüklenir
+  if(!window.lamejs)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='lame.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+  const e=new lamejs.Mp3Encoder(1,44100,128),o=[];for(let i=0,n=0;i<d.pcm.length;i+=1152){const c=e.encodeBuffer(d.pcm.subarray(i,i+1152));if(c.length)o.push(new Uint8Array(c));if(++n%150===0)await sleep(0)}
+  const c=e.flush();if(c.length)o.push(new Uint8Array(c));return new Blob(o,{type:'audio/mpeg'});
+}
+
+/* Sahne çizimi: her hamle sahneye bir şey ekler */
+function stage(s){
+  const n=s?s.step:0,c=s?.mood?`var(--${MOOD[s.mood].c})`:'#ffc4d4',open=n>0;
+  const cur_=(x,f)=>`<g transform="translate(${x} 0)${f?' scale(-1 1)':''}"><path d="M0 0H${open?66:177}V${open?150:226}Q${open?'40 200 0 226':'90 232 0 226'}Z" fill="#c8325a"/>${(open?[14,32,50]:[22,50,78,106,134,160]).map(k=>`<path d="M${k} 0V${open?204-k:226}" stroke="#8d1c40" stroke-width="7"/>`).join('')}${open?'<path d="M0 152Q34 160 62 146" fill="none" stroke="#ffe45c" stroke-width="7"/>':''}</g>`;
+  return `<svg viewBox="0 0 350 262" aria-hidden="true"><defs><clipPath id="sc"><rect width="350" height="262" rx="32"/></clipPath></defs><g clip-path="url(#sc)"><rect width="350" height="262" fill="#260518"/>
+${n>2?`<path d="M120-10L60 226H176Z" fill="${c}" opacity=".2"/><path d="M230-10L174 226H290Z" fill="${c}" opacity=".2"/>`:''}${open?`<path d="M175-20L112 232H238Z" fill="#fff" opacity="${n>2?.2:.13}"/>`:''}
+${n>3?`<g><rect x="78" y="70" width="50" height="66" rx="5" fill="#a9dcf2"/><path d="M103 70V136M78 103H128" stroke="#7a2450" stroke-width="5"/><rect x="78" y="70" width="50" height="66" rx="5" fill="none" stroke="#7a2450" stroke-width="6"/><path d="M262 226V166" stroke="#ff9d7d" stroke-width="5"/><path d="M244 168L252 138H272L280 168Z" fill="#ffe45c"/></g>`:''}
+<rect y="222" width="350" height="40" fill="#7a2450"/><path d="M0 222H350" stroke="#b34576" stroke-width="4"/>${[50,120,190,260,320].map(x=>`<path d="M${x} 226L${x+(x-175)*.3} 262" stroke="#5c183c" stroke-width="3"/>`).join('')}
+${open?`<ellipse cx="175" cy="234" rx="44" ry="7" fill="#340a22" opacity=".6"/><g transform="translate(175 192) scale(1.15)">${flame('var(--lemon)',1,'class="bob"')}</g>`:''}
+${n>1?`<g><path d="M206 62H270Q282 62 282 74V98Q282 110 270 110H226L208 126 211 109Q194 107 194 96V74Q194 62 206 62Z" fill="#ffeef2"/><path d="M208 80H266M208 93H246" stroke="#c8325a" stroke-width="6" stroke-linecap="round"/></g>`:''}
+${cur_(0)}${cur_(350,1)}<path d="M0 0H350V22Q325 40 300 22 275 40 250 22 225 40 200 22 175 40 150 22 125 40 100 22 75 40 50 22 25 40 0 22Z" fill="#8d1c40"/>
+${n>4?Array.from({length:14},(_,i)=>`<circle cx="${13+i*25}" cy="10" r="5.5" fill="${i%2?'#ffe45c':'#fff'}"/>`).join(''):''}</g></svg>`}
+
+const aTop=top_('atolye');
+const twist=(t,k)=>t?`<p class="twist"><span><b>Kısıt:</b> ${t}</span><button data-a="untwist" data-k="${k}">Kaldır</button></p>`:'';
+Object.assign(V,{
+atolye(){const s=song&&song.step<5?song:null,rest=songs.filter(x=>x!==s&&(x.step>0||x.scene.who)).reverse();
+return `<div class="top"><h1 tabindex="-1" style="font-size:28px;margin-left:12px">Atölye</h1></div>${stage(s)}
+<div style="margin:18px 0"><h2 style="font-size:25px">${s?esc(nameOf(s)):'Perde kapalı, sahne boş.'}</h2><p class="q" style="margin:6px 0 16px">${s?`Sıradaki: ${MOVES[s.step][0]}. ${MOVES[s.step][1]}`:'Beş küçük hamlede bir şarkı. Bugün biri yeter.'}</p><button class="main" data-a="amove">${s?'Devam':'İlk hamle'}</button>
+${s?'<div style="text-align:center;margin-top:6px"><button class="q" data-a="ashelve">Rafa koy, yenisine başla</button></div>':''}
+${rest.length?`<ul>${rest.map(x=>`<li><button class="row" data-a="aopen" data-id="${x.id}" style="background:var(--${x.mood?MOOD[x.mood].c:'duygu'})"><span><b>${esc(nameOf(x))}</b><small>${x.step>4?draftNo(x)+'. taslak':'Rafta, seni bekliyor'}</small></span></button></li>`).join('')}</ul>`:''}</div>${tabs('atolye')}`},
+ascene(){const i=Object.keys(song.scene).length,o=SLOTS[i];let a=some(o.o,3);
+  if(!i){const j=sparks.filter(s=>info(s).t==='karakter');if(j.length)a[2]=CARDS[pick(j).card].k}
+  return aTop+`<p class="q">${esc(sceneOf(song))||'Kendini değil, birini yaz.'}</p><h1 tabindex="-1" style="margin:6px 0 16px">${o.q}</h1><div class="picks">${a.map(t=>`<button data-a="aslot">${esc(t)}</button>`).join('')}</div><form id="af" data-f="slot" style="margin-top:14px"><input id="a-in" aria-label="${o.q}" placeholder="${o.ph}" value="${esc(aDraft())}" autocomplete="off"><button class="add">Olsun</button></form>`},
+ahook(){return aTop+`<p class="q">${esc(sceneOf(song))}.</p><h1 tabindex="-1" style="font-size:28px;margin:8px 0 14px">Tek cümle söyleyebilse ne derdi?</h1>${twist(song.twist,'hook')}<textarea id="a-in" aria-label="Nakarat cümlesi" style="min-height:110px;max-height:150px" placeholder="Güzel olması gerekmiyor">${esc(aDraft()||seedText()[0]||'')}</textarea>${chips(seedText().length?seedText().slice(1,5):[...OPEN.slice(0,3).map(x=>x+'…'),...fromJar()],'afill')}<div class="foot"><button class="main" data-a="ahookOk">Nakarat bu</button>${seedBtn()}</div>`},
+amood:()=>aTop+`<p class="q">“${esc(song.hook)}”</p><h1 tabindex="-1" style="font-size:30px;margin:8px 0 16px">Altta ne çalsın?</h1><div class="picks">${DECK[deck].map(k=>[k,MOOD[k]]).map(([k,m])=>`<button data-a="amoodPick" data-m="${k}" style="background:var(--${m.c})"><b>${m.n}</b><small>${m.d} </small></button>`).join('')}</div><button class="q" data-a="amoodMore" style="align-self:center;margin-top:10px">Başka üç tane</button><div class="foot" id="gf" style="margin-top:auto"><p class="q">Dokun, dinle.</p></div>`,
+asing(){const v=song.step===3?verse():null,n=song.takes.length;
+return aTop+`<section class="card" style="background:var(--${MOOD[song.mood].c});max-height:none;flex:0 1 auto"><span class="kind">${v?'Kıtayı baştan sona söyle':`${n+1}. söyleyiş`}</span><h1 class="p" tabindex="-1" style="${v?'font-size:23px;line-height:1.35':''}">${v?(v.lines.map(esc).join('<br>')||'Sözsüz bir kıta. Mırıldan.'):esc(song.hook)}</h1><p class="s">${v?'Tekleme serbest. Bir kere yeter.':HOWS[n]}</p></section>${v?twist(v.twist,'verse'):''}
+<div class="foot" style="margin-top:auto;padding-top:18px">${quiet?`<div class="note" style="margin:0 0 8px;width:100%"><span>Bu kayıtta ses duyamadım, şarkıya eklemedim.</span><button data-a="ause" style="justify-self:start;padding:0;color:var(--lemon)">Yine de kullan</button></div>`:!v&&n?`<p class="small">${n===1?'İlki duruyor.':'İkisi de duruyor.'} Seçmek yok, hepsi şarkıya girer.</p>`:''}<button class="main" data-a="atakeDry">Kulaklıkla söyle</button><button class="q" data-a="atakeWet">Kulaklığım yok</button>${v?'':seedBtn()}${v?'<button class="q" data-a="askip">Söylemeden geç</button>':n?'<button class="q" data-a="aenough">Bu kadarı yeter</button>':''}</div>`},
+atake(){const v=song.step===3?verse():null;return `<div class="mid"><h1 class="p" tabindex="-1" style="font-size:${v?21:26}px;line-height:1.35">${v?(v.lines.map(esc).join('<br>')||'Mırıldan.'):esc(song.hook)}</h1><div class="ring" style="${v?'width:180px':''}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#340a22"/><circle id="arc" cx="100" cy="100" r="92" pathLength="100" fill="none" stroke="var(--${MOOD[song.mood].c})" stroke-width="6" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/><g transform="translate(100 104) scale(1.6)"><g id="voice">${flame('var(--lemon)',1)}</g></g></svg></div><p id="msg" class="q" role="status">Kaydediyor. Nefes al, birazdan gir.</p></div><div class="foot"><button class="main" data-a="astop">Bırak</button></div>`},
+anomic:()=>aTop+`<div class="mid"><h1 tabindex="-1" style="font-size:28px">Mikrofon burada açılmadı.</h1><p class="q">Telefon sorarsa izin ver. Sormuyorsa Ayarlar’dan bu sayfanın mikrofon iznini aç. İstersen sesi sonraya bırak, şarkı sözle ilerlesin.</p></div><div class="foot"><button class="main" data-a="askip">Sözle devam et</button><button class="q" data-a="amove">Mikrofonu dene</button></div>`,
+averse(){const v=verse();return aTop+`<p class="q">${esc(sceneOf(song))}.</p><h1 tabindex="-1" style="font-size:30px;margin:8px 0 14px">${ASK[v.qs[v.i]]}</h1>${v.i?'':twist(v.twist,'verse')}<form id="af" data-f="line"><input id="a-in" aria-label="Satır" placeholder="Bir satır, nasıl gelirse" value="${esc(aDraft())}" autocomplete="off"><button class="add">Ekle</button></form>${v.i?'':chips(fromJar(),'afill')}<div style="display:flex;justify-content:center;margin-top:8px"><button class="q" data-a="askipQ">Bunu geç</button>${v.lines.length?'<button class="q" data-a="averseEnd">Bu kadarı yeter</button>':''}</div>${v.lines.length?`<div class="note">${v.lines.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}`},
+amerge:()=>aTop+`<div class="mid"><h1 tabindex="-1">Hepsi hazır.</h1><p class="q">Yeni bir şey yapman gerekmiyor. Parçalar sırayla dizilecek.</p>${stage(song)}</div><div class="foot"><button class="main" data-a="amergeGo">Birleştir</button></div>`,
+amoved:()=>`<div class="mid"><h1 tabindex="-1">${song.step===1?'Perde açıldı.':song.step===3&&!song.takes.length?'Ezgisiz devam.':song.step===4&&!verse().lines.length&&!verse().take?'Kıtasız devam.':MOVES[song.step-1][0]+' tamam.'}</h1><p class="${sKept&&moveMsg?'cheer':'q'}">${sKept?moveMsg||'Burada bırakabilirsin, sahne seni bekler.':'Tarayıcı saklamaya izin vermedi. Sayfa kapanınca bu şarkı gider.'}</p>${stage(song)}</div><div class="foot"><button class="main" data-a="amove">Sıradaki: ${MOVES[song.step][0]}</button><button class="q" data-a="atolye">Bugünlük bu</button></div>`,
+asong(){const p=plan(song);return (party?confetti():'')+`<div class="top">${back('atolye')}<button class="q" data-a="adel">Sil</button></div>${stage(song)}${party?`<p class="cheer" style="margin-top:16px">${party}</p>`:''}<h1 tabindex="-1" style="margin-top:${party?8:16}px">${esc(song.hook)}</h1><p class="q" style="margin:6px 0 14px">${draftNo(song)}. taslak. ${esc(sceneOf(song))}.</p>
+<button class="main" id="listen" data-a="ahear" data-pl="demo" data-t="Hazırlanıyor" disabled>Hazırlanıyor</button><ul>${p.o.map(x=>`<li class="sec"><b>${x.n}</b><p>${x.l.map(esc).join('<br>')||'Sözsüz'}</p></li>`).join('')}</ul>
+<div class="foot">${song.verses.length<3?'<button data-a="amore">Bir kıta daha ekle</button>':''}<button class="q" id="out" data-a="aout" hidden>MP3 olarak kaydet</button><p id="msg" class="small" role="status"></p></div>`},
+adel:()=>`<div class="mid"><h1 tabindex="-1">Silinsin mi?</h1><p class="q">“${esc(nameOf(song))}” sözleri ve sesiyle gider. Geri gelmez.</p></div><div class="foot"><button class="main" data-a="aopen" data-id="${song.id}">Kalsın</button><button class="q" data-a="adelYes">Sil</button></div>`
+});
+const showSong=()=>{go('asong');prepare()};
+Object.assign(A,{
+atolye,amove(){song=song||null;if(song?.step>4&&screen==='atolye')song=null;openMove()},
+ashelve(){ls.set('song',null);song=null;openMove()},
+aopen(b){hush();song=songs.find(s=>s.id===b.dataset.id);if(song.step>4)return showSong();ls.set('song',song.id);go('atolye')},
+aslot:b=>setSlot(b.textContent),
+afill(b){const t=$('a-in');t.value=b.textContent.replace(/…$/,' ');t.focus();ls.set('adraft',[draftKey(),t.value])},
+untwist(b){if(b.dataset.k==='hook')song.twist='';else verse().twist='';putSong();b.parentNode.remove()},
+ahookOk(){const t=$('a-in').value.trim();if(!t)return $('a-in').focus();song.hook=t;moved()},
+amoodPick(b){unlock();song.mood=b.dataset.m;const r=gym.base;song.key=r==null?57:52+((r-52)%12+12)%12;app.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e===b));startBed(ac.currentTime+.1,4,0);
+  if(!$('mok'))$('gf').innerHTML='<button class="main" id="mok" data-a="amoodOk">Bunun üstüne söyle</button>'},
+amoodMore(){stopBed();song.mood=null;deck=(deck+1)%DECK.length;go('amood')},
+amoodOk(){stopBed();putSong();go('asing')},
+atakeDry:()=>takeOn(false),atakeWet:()=>takeOn(true),astop:()=>stopTake(1),
+ause:()=>addTake(quiet),aenough:moved,askip:moved,askipQ:()=>addLine(''),averseEnd(){verse().i=4;putSong();go('asing')},
+amergeGo(){song.step=5;ls.set('song',null);putSong();party=songReal(song)?say('sarki'):'';showSong();party=''},
+ahear(){if(!demo)return;unlock();play('demo',[{kind:'audio',type:'audio/wav',buf:demo.blob}])},
+amore(){hush();unlock();song.step=3;ls.set('song',song.id);newVerse();putSong();go('averse')},
+async aout(b){const d=demo;if(!d||b.disabled)return;b.disabled=true;tell('MP3 hazırlanıyor.');
+  try{const f=await toMp3(d);await dl.save({filename:(song.hook.replace(/[^\p{L}\p{N} ]/gu,'').slice(0,40).trim()||'demo')+'.mp3',data:f});tell('Kaydedildi.')}
+  catch(e){tell(e?.code==='declined'?'':'Bu cihazda dosya kaydedilemedi.')}b.disabled=false},
+adel(){hush();go('adel')},
+async adelYes(){const id=song.id;songs=songs.filter(s=>s.id!==id);if(ls.get('song',null)===id)ls.set('song',null);atolye();try{await stx('readwrite',o=>o.delete(id))}catch{}}
+});
+app.addEventListener('submit',e=>{if(e.target.id!=='af')return;const t=$('a-in').value;if(e.target.dataset.f==='slot')setSlot(t);else if(t.trim())addLine(t.trim());else $('a-in').focus()});
+app.addEventListener('input',e=>{if(e.target.id==='a-in')ls.set('adraft',[draftKey(),e.target.value])});
+
+/* ---------- Aklıma geldi: sabit düğme, hızlı not, arşiv yedeği ---------- */
+const cut=t=>{t=t.replace(/\s+/g,' ').trim();return t.length>44?t.slice(0,44).replace(/ \S*$/,'')+'…':t};
+function noteInfo(s){const q=s.parts?s:s.spark&&byId(s.spark),x=q?.parts.find(p=>p.kind==='text');
+  return {k:x?esc(cut(x.text)):q?'Ses, '+new Date(q.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'Aklıma geldi',p:q?'Bir anda aklına gelmişti.':'Aklına geleni bırak.',s:'Kelime, mırıltı, yarım cümle.',t:'not'}}
+const land=f=>f==='atolye'?atolye():f==='gym'?A.gym():f==='jar'?(cur=null,A.jar()):A.home();
+let toastT=0,jarFrom='home';
+function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.className='show';clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2600)}
+const quick=()=>{const f=cur?.from||screen;cur={card:-2,spark:null,swapped:true,nudge:null,draft:'',from:['gym','atolye','jar'].includes(f)?f:'home'};keep()};
+Object.assign(A,{
+idea(){hush();$('sheet')?.remove();const d=document.createElement('dialog');d.id='sheet';d.setAttribute('aria-label','Aklıma geldi');
+  d.innerHTML='<div><button data-a="ideaRec" style="background:var(--karakter)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="16" y="4" width="16" height="25" rx="8" fill="#340a22"/><path d="M9 22Q9 37 24 37T39 22M24 37V45" fill="none" stroke="#340a22" stroke-width="4" stroke-linecap="round"/></svg>Ses</button><button data-a="ideaWrite" style="background:var(--gozlem)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40L11 29 32 8Q36 4 40 8T40 16L19 37Z" fill="#340a22"/><path d="M27 42H42" stroke="#340a22" stroke-width="4" stroke-linecap="round"/></svg>Yazı</button></div><button class="q" data-a="ideaNo">Vazgeç</button>';
+  app.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close()});d.showModal()},
+ideaNo(){$('sheet')?.close()},
+ideaRec(){$('sheet')?.close();quick();record()},
+ideaWrite(){$('sheet')?.close();quick();A.write()},
+later(){hush();micMsg=false;const f=cur?.from;cur=null;ls.set('cur',null);land(f)},
+toAtolye(){hush();const s=byId(openId);song={id:'a'+Date.now(),at:Date.now(),step:0,scene:{},hook:'',mood:null,key:57,takes:[],verses:[],seed:s.id};songs.push(song);ls.set('song',song.id);putSong();openMove()},
+hearSeed(){unlock();play('seed',byId(song.seed).parts)},
+async backup(b){b.disabled=true;$('bk').textContent='Yedek hazırlanıyor.';
+  try{const z=await makeBackup(),d=new Date(),n=`kivilcim-yedek-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;await dl.save({filename:n,data:z});ls.set('saved',Date.now());if($('bk'))$('bk').textContent='Yedek alındı.'}
+  catch(e){if($('bk'))$('bk').textContent=e?.code==='declined'?'':'Yedek bu cihazda kaydedilemedi.'}b.disabled=false}
+});
+const seedOf=()=>song.seed&&byId(song.seed);
+const seedBtn=()=>{const s=seedOf();return s&&hasAudio(s)?'<button class="q" data-a="hearSeed" data-pl="seed" data-t="Kavanozdaki sesi dinle">Kavanozdaki sesi dinle</button>':''};
+const seedText=()=>seedOf()?.parts.filter(p=>p.kind==='text').map(p=>p.text)||[];
+async function archiveTools(){dl??=fileSaver;const b=$('bkb');if(b)b.hidden=!dl;if(!dl&&$('bk'))$('bk').textContent='Bu görünümde yedek dosyası alınamıyor.'}
+
+/* Yedek: sıkıştırmasız zip. İçinde dinlenebilir sesler, sozler.txt ve geri yüklemek için yedek.json */
+const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return ~c>>>0};
+function zip(files){const out=[],dir=[];let pos=0;const te=new TextEncoder();
+  for(const[name,u]of files){const n=te.encode(name),c=crc(u),h=new DataView(new ArrayBuffer(30)),d=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,33,true);h.setUint32(14,c,true);h.setUint32(18,u.length,true);h.setUint32(22,u.length,true);h.setUint16(26,n.length,true);
+    d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);d.setUint32(16,c,true);d.setUint32(20,u.length,true);d.setUint32(24,u.length,true);d.setUint16(28,n.length,true);d.setUint32(42,pos,true);
+    out.push(h.buffer,n,u);dir.push(d.buffer,n);pos+=30+n.length+u.length}
+  const e=new DataView(new ArrayBuffer(22)),sz=dir.reduce((a,b)=>a+b.byteLength,0);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,sz,true);e.setUint32(16,pos,true);
+  return new Blob([...out,...dir,e.buffer],{type:'application/zip'})}
+function unzip(buf){const v=new DataView(buf),m=new Map(),td=new TextDecoder();let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+  let p=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i--;){const z=v.getUint32(p+20,true),n=v.getUint16(p+28,true),o=v.getUint32(p+42,true),name=td.decode(new Uint8Array(buf,p+46,n));
+    if(v.getUint16(p+10,true)===0){const s=o+30+v.getUint16(o+26,true)+v.getUint16(o+28,true);m.set(name,buf.slice(s,s+z))}
+    p+=46+n+v.getUint16(p+30,true)+v.getUint16(p+32,true)}return m}
+function wavOf(pcm,sr){const h=new DataView(new ArrayBuffer(44)),S=(p,t)=>[...t].forEach((c,i)=>h.setUint8(p+i,c.charCodeAt(0))),B=pcm.byteLength;
+  S(0,'RIFF');h.setUint32(4,36+B,true);S(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,sr,true);h.setUint32(28,sr*2,true);h.setUint16(32,2,true);h.setUint16(34,16,true);S(36,'data');h.setUint32(40,B,true);
+  const u=new Uint8Array(44+B);u.set(new Uint8Array(h.buffer));u.set(new Uint8Array(pcm),44);return u}
+const plain=t=>t.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n));
+async function makeBackup(){
+  const files=[],txt=[],ext=t=>/mp4|m4a|aac/.test(t)?'m4a':/webm/.test(t)?'webm':/wav/.test(t)?'wav':/mpeg|mp3/.test(t)?'mp3':'ses';
+  const S=sparks.map(s=>{const k=plain(info(s).k);txt.push(`${k} (${new Date(s.at).toLocaleDateString('tr-TR')})`);
+    const parts=s.parts.map((p,i)=>{if(p.kind==='text'){txt.push(p.text);return p}const f=`kavanoz/${s.id}-${i+1}.${ext(p.type)}`;files.push([f,new Uint8Array(p.buf)]);txt.push(`[${f}]`);return {kind:'audio',type:p.type,secs:p.secs,at:p.at,file:f}});txt.push('');return {...s,parts}});
+  const T=(t,f)=>{if(!t)return null;files.push([f,wavOf(t.pcm,t.sr)]);const {pcm,...o}=t;return {...o,file:f}};
+  const Q=songs.map(s=>{txt.push(`Şarkı: ${nameOf(s)}`,sceneOf(s));s.verses.forEach(v=>txt.push('',...v.lines));txt.push('');
+    return {...s,takes:s.takes.map((t,i)=>T(t,`atolye/${s.id}-nakarat-${i+1}.wav`)),verses:s.verses.map((v,i)=>({...v,take:T(v.take,`atolye/${s.id}-kita-${i+1}.wav`)}))}});
+  const te=new TextEncoder();files.unshift(['yedek.json',te.encode(JSON.stringify({v:1,sparks:S,songs:Q,gym}))],['sozler.txt',te.encode(txt.join('\r\n'))]);return zip(files)}
+/* Geri yükleme yalnızca ekler: cihazdaki daha uzun kayıt ve yıldızlar olduğu gibi kalır */
+async function restore(f){
+  const m=unzip(await f.arrayBuffer()),j=JSON.parse(new TextDecoder().decode(m.get('yedek.json'))),str=x=>typeof x==='string'?x:'',num=(x,d=0)=>Number.isFinite(x)?x:d;let n=0;
+  for(const s of j.sparks||[]){
+    if(!/^k\d+$/.test(s.id)||!(CARDS[s.card]||s.card===-1||s.card===-2))continue;
+    const parts=(s.parts||[]).map(p=>p.kind==='text'?{kind:'text',text:str(p.text),at:num(p.at)}:m.has(p.file)?{kind:'audio',type:/^audio\/[\w.+;= ,"-]+$/.test(p.type)?p.type:'audio/mp4',secs:num(p.secs),at:num(p.at),buf:m.get(p.file)}:null).filter(Boolean),old=byId(s.id);
+    if(!parts.length||old&&old.parts.length>=parts.length)continue;
+    const o={id:s.id,card:s.card,title:str(s.title),at:num(s.at,Date.now()),parts};sparks=sparks.filter(x=>x.id!==o.id);sparks.push(o);n++;await put(o)}
+  const T=t=>t&&m.has(t.file)?{pcm:m.get(t.file).slice(44),sr:num(t.sr,48000),pre:num(t.pre),wet:!!t.wet,heard:typeof t.heard==='boolean'?t.heard:null,loops:Math.max(1,Math.min(3,num(t.loops,1)))}:null;
+  for(const s of j.songs||[]){
+    if(!/^a\d+$/.test(s.id)||s.mood&&!Object.hasOwn(MOOD,s.mood))continue;const old=songs.find(x=>x.id===s.id),step=Math.max(0,Math.min(5,num(s.step)|0));
+    if(old&&(old.verses.length>(s.verses||[]).length||old.verses.length===(s.verses||[]).length&&old.step>=step)||step>2&&!s.mood)continue;
+    const o={id:s.id,at:num(s.at,Date.now()),step,scene:{},hook:str(s.hook),mood:s.mood||null,key:num(s.key,57),seed:/^k\d+$/.test(s.seed)?s.seed:undefined,twist:TWIST.hook.includes(s.twist)?s.twist:'',takes:(s.takes||[]).map(T).filter(Boolean),
+      verses:(s.verses||[]).map(v=>({qs:(v.qs||[]).filter(i=>ASK[i]),i:num(v.i),lines:(v.lines||[]).map(str),take:T(v.take),twist:TWIST.verse.includes(v.twist)?v.twist:''})).filter(v=>v.qs.length===4)};
+    for(const k of['who','where','cant'])if(s.scene?.[k])o.scene[k]=str(s.scene[k]);
+    if(step>3&&!o.verses.length)continue;
+    songs=songs.filter(x=>x.id!==o.id);songs.push(o);n++;await putSong(o)}
+  sparks.sort((a,b)=>a.at-b.at);songs.sort((a,b)=>a.at-b.at);
+  for(const k of['stars','best','lv'])for(const g in GAMES)gym[k][g]=Math.max(num(gym[k][g]),num(j.gym?.[k]?.[g]))|0;for(const g in GAMES)gym.best[g]=Math.min(gym.best[g],LV[g].length);
+  gym.base??=Number.isFinite(j.gym?.base)?Math.max(43,Math.min(70,j.gym.base)):null;saveGym();return n}
+app.addEventListener('change',async e=>{if(e.target.id!=='restore'||!e.target.files[0])return;const f=e.target.files[0];e.target.value='';
+  try{const n=await restore(f);go('jar');toast(n?'Yedek geri geldi.':'Yedekteki her şey zaten burada.')}catch{$('bk').textContent='Bu dosya bir Kıvılcım yedeği gibi görünmüyor.'}});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{
+  try{sdb=await openSongs();songs=(await stx('readonly',o=>o.getAll())).sort((a,b)=>a.at-b.at)}catch{sKept=false}
+  try{db=await openDb();sparks=(await tx('readonly',o=>o.getAll())).sort((a,b)=>a.at-b.at);navigator.storage?.persist?.().catch(()=>{})}catch{kept=false}
+  // Mikrofon izni sayfayı yenileyebilir: yarım kalan karta geri dön.
+  const c=ls.get('cur',null);
+  if(c&&Date.now()-c.at<18e5&&(c.card<0||CARDS[c.card])&&(!c.spark||byId(c.spark))){cur=c;go(c.draft?'write':'card')}else if(Date.now()-ls.get('back',0)<12e4)ls.get('backTab')==='atolye'?atolye():go('gym');else go('home');
+})();
+}
+</script></body></html>
